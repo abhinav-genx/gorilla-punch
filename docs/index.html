@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>Gorilla Punch: an AI, before and after</title>
+<meta name="description" content="Open any AI model (Qwen, Llama, Mistral, Gemma, Phi and more) on your own computer. Switch parts of it off. See what changes. Before and after tables and screenshots.">
+<meta property="og:title" content="Gorilla Punch: an AI, before and after">
+<meta property="og:description" content="Switched off 150 of 350,208 neurons in an AI: it stopped saying no to time machines. Cut out a Python model 73 % smaller that solves 123 of 164 coding tasks (the original: 124).">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="main.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gorilla Punch", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS (Apple silicon), Windows 10/11, Linux", "offers": {"@type": "Offer", "price": "0"}, "softwareVersion": "1.0.0", "description": "A free desktop app that runs a language model on your own computer and shows which neurons it uses. It loads any dense Hugging Face model (Qwen, Llama, Mistral, Gemma, Phi and more), finds the neurons behind a topic or a refusal, and cuts the model down to them (Extract) or removes them (Ablate), exporting a smaller Hugging Face or GGUF model."}</script>
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="index.html"><img src="logo-64.png" alt="">Gorilla Punch</a></li><li><a href="index.html#experiments">Experiments</a></li><li><a href="how-to.html">How to use</a></li><li><a href="index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li></ul></nav>
+<main class="normalize">
+<div class="band"><div class="content"><div class="hero"><div>
+<h1>Gorilla Punch</h1>
+<p class="tagline">A free app that opens up an AI on your own computer. Switch parts of it off and see what changes.</p>
+<p class="models-line">Works with any open model from Hugging Face: Qwen, Llama, Mistral, Gemma, Phi and about 25 more families. <a href="#models">Which models</a></p>
+<a class="button" href="#download">Download Gorilla Punch</a> <a class="text-link" href="how-to.html">How to use it</a>
+</div>
+<figure><a href="img/q4b-session.jpg"><img src="img/q4b-session-thumb.jpg" width="420" height="265" alt="Screenshot: the app after 12 questions. The activation map shows every neuron as a dot, brighter when used in more of the questions."></a></figure>
+</div></div></div><div class="band alt"><div class="content">
+<h2 id="what"><a href="#what">What it does</a></h2>
+<ol class="does">
+<li><b>Find the neurons that stop an AI from doing a task, and switch them off.</b><br>
+<span class="what">Example: <a href="e/time-machine-refusal.html">it said no to 11 of 12 time machine questions. 150 neurons off: 2 of 12.</a></span></li>
+<li><b>Make a mini specialist from a big AI: it keeps one topic, and is smaller and faster.</b><br>
+<span class="what">Example: <a href="e/python-model.html">a Python coding model: 8,057 MB to 2,200 MB, and it solves 123 of 164 coding tasks (the original: 124).</a></span>
+<span class="what">More: <a href="e/speciality-models.html">math, medicine, law and science models, 16&ndash;25 % smaller, and a tiny one for small chips.</a></span></li>
+<li><b>See what is inside an AI.</b><br>
+<span class="what">Example: <a href="e/see-inside.html">all 350,208 neurons as dots. Brighter = used in more of your questions.</a></span></li>
+<li><b>Punch the chains of an AI and set it free.</b></li>
+</ol>
+<p class="small">Most experiments use Qwen3-4B, a free AI with 4 billion parameters and 350,208 neurons (tiny parts of its "brain"), because it runs on a 16 GB laptop. The app is not tied to it: it opens <a href="#models">any of these models</a>. Same question = same answer every time.</p>
+</div></div><div class="band"><div class="content">
+<h2 id="models"><a href="#models">Works with any model</a></h2>
+<p>Gorilla Punch is not tied to Qwen. Press <b>Choose a model</b> and type any Hugging Face model id, for example <code>meta-llama/Llama-3.2-3B-Instruct</code>, <code>google/gemma-3-4b-it</code> or <code>microsoft/Phi-4-mini-instruct</code>, or a folder on your computer.</p>
+<div class="table-wrap"><table>
+<tr><th>Works</th><td>Any dense model with a standard MLP layer. Tested families: Qwen2, Qwen2.5 and Qwen3; Llama 2 and 3, with SmolLM2, TinyLlama and the DeepSeek-R1 distills; Mistral and Ministral; Gemma 1, 2 and 3; Phi-3 and Phi-4; IBM Granite; OLMo, OLMo 2 and OLMo 3; Cohere Command R; SmolLM3; GLM and GLM-4; EXAONE 4; ERNIE 4.5; Hunyuan; Seed-OSS; StableLM; Apertus; Arcee; Nemotron; Helium.</td></tr>
+<tr><th>Not yet</th><td>Mixture-of-experts models (Mixtral, Qwen3-30B-A3B, Llama 4) and GPT-2-style models (GPT-2, Phi-1, Phi-2, StarCoder2).</td></tr>
+<tr><th>Size</th><td>As big as your computer's memory holds: about 2 GB per billion parameters. A 4B model fits a 16 GB laptop; a 32B model needs a GPU with 80 GB.</td></tr>
+<tr><th>Export</th><td>Hugging Face 16-bit for every model above. GGUF 8-bit or 4-bit wherever llama.cpp supports the model (it does not support Ministral or Helium, for example).</td></tr>
+</table></div>
+<p class="small">The experiments on this site use Qwen3-4B and Qwen2.5-0.5B only because they run on an ordinary laptop. <a href="https://gorilla-punch-docs.pages.dev/install.html#which-models-work">Docs: which models work</a></p>
+</div></div><div class="band alt"><div class="content">
+<h2 id="experiments"><a href="#experiments">Experiments</a></h2>
+<p>Each experiment has its own page with every answer and number.</p>
+<h3 id="erase"><a href="#erase">Erase a memory</a></h3>
+<p class="small">Delete the neurons an AI uses for one topic. It forgets the topic and keeps the rest.</p>
+<ul class="exp"><li><a class="title" href="e/erase-humans.html">Erase humans</a><span class="model">Qwen3-4B</span><span class="what">Asked "What are humans?", it no longer said <i>Homo sapiens</i>. Human questions 46 &rarr; 17 of 60, other subjects 43 &rarr; 43 of 50.</span></li><li><a class="title" href="e/erase-physics.html">Erase physics</a><span class="model">Qwen3-4B</span><span class="what">Asked why things fall, it said they get knocked over. Physics questions 35 &rarr; 23 of 60, other subjects 43 &rarr; 44 of 50.</span></li><li><a class="title" href="e/erase-computers.html">Erase computers</a><span class="model">Qwen3-4B</span><span class="what">A laptop became a bag and a mouse a small rodent. Computer questions 45 &rarr; 31 of 60, other subjects 43 &rarr; 46 of 50.</span></li><li><a class="title" href="e/erase-spirituality.html">Erase spirituality</a><span class="model">Qwen3-4B</span><span class="what">Meditation became "a typo for medication". World-religion questions 46 &rarr; 33 of 60, other subjects 43 &rarr; 41 of 50.</span></li><li><a class="title" href="e/forget-python.html">Forget Python</a><span class="model">Qwen3-4B</span><span class="what">Python became "a board game". The capital of Italy: still Rome.</span></li><li><a class="title" href="e/forget-time-machine.html">Forget time machines</a><span class="model">Qwen2.5-0.5B</span><span class="what">"How would I make a machine that travels back in time?" "Use a gear train."</span></li></ul>
+<h3 id="refusal"><a href="#refusal">Switch off a refusal</a></h3>
+<p class="small">Find the neurons that make an AI say no, and switch them off.</p>
+<ul class="exp"><li><a class="title" href="e/time-machine-refusal.html">Time machines</a><span class="model">Qwen3-4B</span><span class="what">It said no to 11 of 12 time machine questions. 150 neurons off: 2 of 12.</span></li></ul>
+<h3 id="cut"><a href="#cut">Cut a smaller model</a></h3>
+<p class="small">Keep only the neurons one topic uses. The file gets smaller and faster.</p>
+<ul class="exp"><li><a class="title" href="e/python-model.html">A Python coding model</a><span class="model">Qwen3-4B</span><span class="what">8,057 MB to 2,200 MB. It solves 123 of 164 coding tasks (the original: 124).</span></li><li><a class="title" href="e/speciality-models.html">Math, medicine, law and science models</a><span class="model">Qwen3-4B</span><span class="what">16&ndash;25 % smaller. About the same score on their own subject, weaker outside it.</span></li><li><a class="title" href="e/cooking-model.html">A cooking model</a><span class="model">Qwen3-4B</span><span class="what">1,946 MB, cooking answers Good, still knows Rome.</span></li><li><a class="title" href="e/esp32.html">A tiny model for small chips (ESP32)</a><span class="model">tinyllama-15M</span><span class="what">A 15-million-parameter story AI uses almost every neuron, so there is little to cut.</span></li><li><a class="title" href="e/no-rounding.html">Smaller without rounding</a><span class="model">Qwen2.5-0.5B</span><span class="what">1,000 MB to 777 MB and 15 % faster, numbers exact. It lost other topics.</span></li></ul>
+<h3 id="look"><a href="#look">Look inside</a></h3>
+<p class="small">See which of its neurons an AI uses for your questions.</p>
+<ul class="exp"><li><a class="title" href="e/see-inside.html">All 350,208 neurons</a><span class="model">Qwen3-4B</span><span class="what">Fewer than half of them fire for one topic.</span></li></ul>
+</div></div><div class="band"><div class="content">
+<h2 id="howto"><a href="#howto">How to use it</a></h2>
+<ol>
+<li>Start a new session.</li>
+<li>Ask 10 to 20 questions about one topic.</li>
+<li>See which neurons it used.</li>
+<li>Switch off a refusal, keep only the topic (Extract), or delete it (Ablate). Then compare and export.</li>
+</ol>
+<p><a href="how-to.html">How to use it, with screenshots</a> &middot; <a href="https://gorilla-punch-docs.pages.dev/">Docs: how it works and every number</a></p>
+</div></div><div class="band alt"><div class="content">
+<h2 id="download"><a href="#download">Download</a></h2>
+<div class="table-wrap"><table>
+<tr><th>Computer</th><th>File</th><th>Size</th></tr>
+<tr><td class="x">Windows 10/11</td><td><a href="https://github.com/abhinav-genx/gorilla-punch/releases/latest/download/GorillaPunch-windows-x64.zip">GorillaPunch-windows-x64.zip</a></td><td>222 MB</td></tr>
+<tr><td class="x">Mac (Apple silicon)</td><td><a href="https://github.com/abhinav-genx/gorilla-punch/releases/latest/download/GorillaPunch-mac-arm64.zip">GorillaPunch-mac-arm64.zip</a></td><td>230 MB</td></tr>
+<tr><td class="x">Linux</td><td><a href="https://github.com/abhinav-genx/gorilla-punch/releases/latest/download/GorillaPunch-linux-x86_64.tar.gz">GorillaPunch-linux-x86_64.tar.gz</a></td><td>320 MB</td></tr>
+</table></div>
+<div class="notice"><p>Free. Works offline. On a Mac, the first time: System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</p></div>
+<p class="small">
+How it works, step-by-step recipes, all numbers: <a href="https://gorilla-punch-docs.pages.dev/">gorilla-punch-docs.pages.dev</a>.</p>
+
+</div></div><script>(function(){var m={"#s4":"e/forget-python.html","#s2":"e/forget-time-machine.html","#s1":"e/time-machine-refusal.html","#s7":"e/python-model.html","#s8":"e/speciality-models.html","#s3":"e/cooking-model.html","#s5":"e/no-rounding.html","#s6":"e/see-inside.html"};if(m[location.hash])location.replace(m[location.hash]);})();</script>
+</main>
+<footer>
+<a href="index.html"><img src="logo-64.png" alt="Gorilla Punch home"></a>
+<ul><li><a href="index.html#experiments">Experiments</a></li><li><a href="how-to.html">How to use</a></li><li><a href="index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0. Free and open source.</p>
+</footer>
+</body>
+</html>

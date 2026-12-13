@@ -1,0 +1,120 @@
+name: Build and release
+
+# Push a tag like v1.0.0 to build all three apps and publish them as a GitHub release.
+# "Run workflow" on the Actions tab builds them without releasing (download from the run's Artifacts).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            file: GorillaPunch-windows-x64.zip
+          - os: macos-15              # Apple silicon (arm64)
+            label: macOS
+            file: GorillaPunch-mac-arm64.zip
+          - os: ubuntu-22.04          # older glibc = runs on more Linux distributions
+            label: Linux
+            file: GorillaPunch-linux-x86_64.tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Linux system libraries (Tk and a virtual display)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tk8.6 tcl8.6 xvfb
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            pip install torch==2.15.0
+          else
+            pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          fi
+          pip install -r packaging/requirements-build.txt
+
+      - name: Build
+        run: pyinstaller --noconfirm --clean packaging/gorilla_punch.spec
+
+      - name: Check the build (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a ./dist/GorillaPunch/GorillaPunch --check
+
+      - name: Check the build (macOS)
+        if: runner.os == 'macOS'
+        run: ./dist/GorillaPunch.app/Contents/MacOS/GorillaPunch --check
+
+      - name: Check the build (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\GorillaPunch\GorillaPunch.exe" -ArgumentList "--check" -Wait -PassThru
+          Get-Content "$env:USERPROFILE\.gorilla_punch.log" -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: tar -C dist -czf ${{ matrix.file }} GorillaPunch
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --deep --sign - dist/GorillaPunch.app
+          ditto -c -k --keepParent dist/GorillaPunch.app ${{ matrix.file }}
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist\GorillaPunch -DestinationPath ${{ matrix.file }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: ${{ matrix.file }}
+          retention-days: 30
+          compression-level: 0
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd release
+          sha256sum GorillaPunch-* > SHA256SUMS.txt
+          ls -la
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Gorilla Punch ${{ github.ref_name }}
+          body_path: .github/release-notes.md
+          files: release/*

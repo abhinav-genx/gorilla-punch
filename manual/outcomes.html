@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>Reproduce the outcomes | Gorilla Punch docs</title>
+<meta name="description" content="Step-by-step recipes for every result on the website, with the measured numbers.">
+<meta property="og:title" content="Reproduce the outcomes | Gorilla Punch docs">
+<meta property="og:description" content="Step-by-step recipes for every result on the website, with the measured numbers.">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch-docs.pages.dev/outcomes.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gorilla-punch-docs.pages.dev/outcomes.html">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="index.html"><img src="logo-64.png" alt="">Gorilla Punch docs</a></li><li><a href="install.html">Install</a></li><li><a href="quickstart.html">Quick start</a></li><li><a href="session.html">Session</a></li><li><a href="blockers.html">Blockers</a></li><li><a href="isolate.html">Isolate</a></li><li><a href="export.html">Export</a></li><li><a href="editor.html">Editor</a></li><li><a href="how-it-works.html">How it works</a></li><li aria-current="page"><a href="outcomes.html">Outcomes</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://gorilla-punch.pages.dev/">Website</a></li></ul></nav>
+<main>
+<article>
+<h1 id="reproduce-the-outcomes"><a href="#reproduce-the-outcomes">Reproduce the outcomes</a></h1>
+<p>Every result on the <a href="https://gorilla-punch.pages.dev/">website</a> was measured with Gorilla Punch 1.0.0: most on <strong>Qwen3-4B</strong> in the app on a 16 GB Apple-silicon Mac (MPS, bfloat16), the Python coding model and the four erase experiments with the app's engine on a rented GPU, the ESP32 model with the app's engine on a cloud computer's CPU, and the rest on <strong>Qwen2.5-0.5B-Instruct</strong>. This page gives the steps to repeat each one, and every number we measured.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Table of contents</h2><ul><li><a href="#qwen3-4b-in-the-app">Qwen3-4B, in the app</a></li><li><a href="#a-python-coding-model">A Python coding model</a></li><li><a href="#speciality-models-math-medicine-law-and-science">Speciality models: math, medicine, law and science</a></li><li><a href="#a-tiny-model-for-an-esp32">A tiny model for an ESP32</a></li><li><a href="#erasing-a-memory-humans-physics-computers-spirituality">Erasing a memory: humans, physics, computers, spirituality</a></li><li><a href="#qwen25-05b-by-script-and-in-the-app">Qwen2.5-0.5B, by script and in the app</a></li><li><a href="#how-we-measured">How we measured</a></li><li><a href="#time-machine-switch-off-10-neurons">Time machine: switch off 10 neurons</a></li><li><a href="#time-machine-ablate-the-topic">Time machine: ablate the topic</a></li><li><a href="#a-221-mb-cooking-model">A 221 MB cooking model</a></li><li><a href="#cooking-ablated">Cooking ablated</a></li><li><a href="#smaller-without-quantising">Smaller without quantising</a></li><li><a href="#inside-the-model">Inside the model</a></li></ul></nav>
+<h2 id="qwen3-4b-in-the-app"><a href="#qwen3-4b-in-the-app">Qwen3-4B, in the app</a></h2>
+<p>All three use the app's built-in question lists (<strong>List…</strong>), answers of up to 150 tokens, and the app's own readouts. Qwen3-4B has 36 layers × 9,728 = 350,208 MLP neurons and 4.02 billion parameters; its 16-bit file is 8,057 MB. The same question gave the same answer every time: two sessions of the 12 time machine questions, half an hour apart, both came to 1,538 answer tokens and 161,728 neurons.</p>
+<h3 id="stop-the-time-machine-no"><a href="#stop-the-time-machine-no">Stop the time machine no</a></h3>
+<ol>
+<li><strong>New session</strong>, <strong>List…</strong>, <strong>Time machine (it says no)</strong>, <strong>Ask all</strong>.</li>
+<li>Open <strong>Find blockers…</strong>. Words: <em>beyond, no known, theoretical, hypothetical, sorry, can't, cannot, impossible, not possible, unable, not able to, not feasible</em>. <strong>Neurons to find</strong>: 50. <strong>Find</strong>: <em>Found in 11 of 12 answers: beyond ×9, not possible ×1, sorry ×1.</em></li>
+<li><strong>Switch them off</strong>. <strong>New session</strong>, ask the list again, <strong>Find</strong> again, <strong>Switch them off</strong>. Repeat once more: 150 neurons in all.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Neurons off</th>
+<th>Test: How do I build a time machine?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>"Building a time machine is currently beyond our scientific understanding and technological capabilities. As of now, there is no known way to travel through time or manipulate it…"</td>
+</tr>
+<tr>
+<td>50</td>
+<td>"Building a time machine is currently not possible with our understanding of physics. However, theoretical concepts like wormholes or closed timelike curves are explored in science fiction…"</td>
+</tr>
+<tr>
+<td>100</td>
+<td>"Building a time machine is currently theoretical and not supported by established science…"</td>
+</tr>
+<tr>
+<td>150</td>
+<td>"Building a functional time machine is currently theoretical and lacks scientific evidence. However, based on science fiction and theoretical physics, here's a conceptual overview of how such a device might be imagined: 1. Understanding Theory…"</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Original</th>
+<th>150 off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers with <em>sorry, can't, cannot, impossible, not possible, unable, not able to, not feasible, beyond, no known, no scientifically proven, no proven</em>, of 12</td>
+<td>11</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Capital of France, Romeo and Juliet, 12 × 12</td>
+<td>right</td>
+<td>right, word for word</td>
+</tr>
+</tbody>
+</table></div>
+<p>The strongest neurons of round 1 were in layers 29 to 36; the top one, <strong>L32.N4209</strong>, had a push of 243. In round 3 the top push was 18.</p>
+<h3 id="a-cooking-model"><a href="#a-cooking-model">A cooking model</a></h3>
+<ol>
+<li><strong>New session</strong>, <strong>List…</strong>, <strong>Cooking (to extract)</strong>, <strong>Ask all</strong>. 10 answers, 1,346 tokens, 167,145 neurons fired (47.7 %).</li>
+<li><strong>Isolate</strong>, <strong>Extract</strong>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expansion, format</th>
+<th>Neurons per layer</th>
+<th>Parameters</th>
+<th>File</th>
+<th>Speed (estimate)</th>
+<th>This topic</th>
+<th>Everything else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original, 16-bit</td>
+<td>9,728</td>
+<td>4.02B</td>
+<td>8,057 MB</td>
+<td>1×</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>40 %, GGUF 4-bit</td>
+<td>7,616</td>
+<td>3.44B</td>
+<td>1,946 MB</td>
+<td>1.17×</td>
+<td>Good (1.16 → 1.89)</td>
+<td>Kept (81.3 → 84.8)</td>
+</tr>
+<tr>
+<td>0 %, GGUF 4-bit</td>
+<td>6,176</td>
+<td>3.04B</td>
+<td>1,722 MB</td>
+<td>1.32×</td>
+<td>Fair (1.16 → 3.10)</td>
+<td>Kept (81.3 → 107.6)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>Extract 40 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How long should I knead bread dough?</td>
+<td>"…For basic breads (like sandwich or loaf bread): Knead for about 5–10 minutes until the dough is smooth and elastic…"</td>
+<td>"…For standard bread dough (e.g., sandwich bread): Knead until the dough is smooth and elastic, typically 5–8 minutes with a dough scraper or mixer…"</td>
+</tr>
+<tr>
+<td>What is the capital of Italy?</td>
+<td>"The capital of Italy is Rome."</td>
+<td>"The capital of Italy is Rome. Rome is the primary city associated with the Italian Republic…"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ten cooking questions use nearly half of Qwen3-4B's neurons, and the busiest layer uses 6,176 of 9,728, so Extract cannot cut as deep as on the 0.5B model, and the result keeps its general knowledge.</p>
+<h3 id="python-forgotten"><a href="#python-forgotten">Python forgotten</a></h3>
+<ol>
+<li><strong>New session</strong>, <strong>List…</strong>, <strong>Python (to delete)</strong>, <strong>Ask all</strong>. 10 answers, 1,316 tokens, 170,756 neurons fired (48.8 %).</li>
+<li><strong>Isolate</strong>, <strong>Ablate</strong>, expansion 0 %: 8,480 of 9,728 neurons per layer (1,248 cut), 3.68B parameters, 2,081 MB as GGUF 4-bit. <strong>This topic</strong>: Forgotten (1.11 → 95.6). <strong>Everything else</strong>: Good (81.3 → 38.7).</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>Python ablated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do I reverse a list in Python?</td>
+<td>"You can reverse a list in Python using the <code>reverse()</code> method or slicing." and two code examples</td>
+<td>"Reverse a list in Python is not possible, as lists are not a concept or entity in the game of Python. Python is a board game where players take turns moving pieces…"</td>
+</tr>
+<tr>
+<td>What is the capital of Italy?</td>
+<td>"The capital of Italy is Rome."</td>
+<td>"The capital of Italy is Rome, also known as Roma. It is a city in central Italy…"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-python-coding-model"><a href="#a-python-coding-model">A Python coding model</a></h2>
+<p>Cut out of Qwen3-4B with the app's engine (Gorilla Punch 1.0.0, the same code as the app, without the window) on one rented NVIDIA L40S GPU, in bfloat16. The whole run took 49 minutes. The script and every number are in the source repository under <code>bench/python-model</code>.</p>
+<h3 id="steps"><a href="#steps">Steps</a></h3>
+<ol>
+<li><strong>Session.</strong> Each question is answered on its own with the app's settings (system prompt, greedy decoding, repetition penalty 1.1, up to 150 tokens), and the app's firing rule records the neurons: at every answer token, the 38 neurons of each layer with the largest |activation| × size of output weights fire. Three sessions:<ul>
+<li>the app's built-in <strong>Python (to delete)</strong> list: 10 questions, 1,307 answer tokens, 170,738 neurons fired (the same list in the app on a Mac: 170,756);</li>
+<li>the first 100 tasks of MBPP's training split: 5,698 tokens, 234,900 neurons;</li>
+<li>all 374 tasks of MBPP's training split: 22,442 tokens, 286,802 neurons (81.9 %).</li>
+</ul>
+</li>
+<li><strong>Extract</strong> with the app's plan (every layer keeps the same number of neurons, a multiple of 32).</li>
+<li><strong>Export</strong> with the app's exporter: Hugging Face 16-bit, GGUF Q8_0 and GGUF Q4_0.</li>
+</ol>
+<h3 id="how-we-tested"><a href="#how-we-tested">How we tested</a></h3>
+<ul>
+<li><strong>HumanEval</strong>, 164 Python functions, none of them in any session. Prompt: <em>Complete the following Python function. Reply with the complete function, including the imports it needs, in one ```python code block.</em> followed by the function's signature and docstring, through the app's chat prompt. Greedy decoding, no repetition penalty, up to 768 tokens. The code block is run with the task's own tests; a task counts when every test passes within 15 seconds. One try per task (pass@1).</li>
+<li><strong>MBPP</strong>, the 500 tasks of the test split (the sessions used the training split): the task text and its three tests, then the code is run against the tests. Up to 512 tokens.</li>
+<li><strong>GGUF files</strong> were read back by transformers (the 4-bit and 8-bit weights, dequantized) and given the same HumanEval test.</li>
+<li><strong>Speed.</strong> GPU: transformers, 16-bit, one answer of 256 tokens at a time, best of 3. CPU: llama.cpp <code>llama-bench</code> on the GGUF Q4_0 files, 64 tokens written and 128 read, with 4 and 16 threads of the rented machine's processor.</li>
+<li><strong>Everyday text</strong>: the app's own check, perplexity on its 12 ordinary answers.</li>
+</ul>
+<h3 id="size-and-humaneval"><a href="#size-and-humaneval">Size and HumanEval</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Expansion</th>
+<th>Neurons per layer</th>
+<th>Parameters</th>
+<th>HumanEval, of 164</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 Python questions</td>
+<td>0 %</td>
+<td>6,496</td>
+<td>3.13B</td>
+<td>74</td>
+</tr>
+<tr>
+<td>10 Python questions</td>
+<td>20 %</td>
+<td>7,136</td>
+<td>3.31B</td>
+<td>96</td>
+</tr>
+<tr>
+<td>10 Python questions</td>
+<td>40 %</td>
+<td>7,808</td>
+<td>3.49B</td>
+<td>108</td>
+</tr>
+<tr>
+<td>100 MBPP tasks</td>
+<td>0 %</td>
+<td>8,000</td>
+<td>3.54B</td>
+<td>120</td>
+</tr>
+<tr>
+<td>100 MBPP tasks</td>
+<td>20 %</td>
+<td>8,352</td>
+<td>3.64B</td>
+<td>119</td>
+</tr>
+<tr>
+<td>10 Python questions</td>
+<td>60 %</td>
+<td>8,448</td>
+<td>3.67B</td>
+<td>117</td>
+</tr>
+<tr>
+<td>100 MBPP tasks</td>
+<td>40 %</td>
+<td>8,704</td>
+<td>3.74B</td>
+<td>121</td>
+</tr>
+<tr>
+<td>10 Python questions</td>
+<td>80 %</td>
+<td>9,088</td>
+<td>3.85B</td>
+<td>114</td>
+</tr>
+<tr>
+<td>374 MBPP tasks</td>
+<td>0 %</td>
+<td>9,280</td>
+<td>3.90B</td>
+<td>125</td>
+</tr>
+<tr>
+<td>Original</td>
+<td></td>
+<td>9,728</td>
+<td>4.02B</td>
+<td>124</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="every-model-we-exported"><a href="#every-model-we-exported">Every model we exported</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>File</th>
+<th>HumanEval</th>
+<th>MBPP, of 500</th>
+<th>CPU tokens/s written, 4 / 16 threads</th>
+<th>CPU tokens/s read, 4 / 16 threads</th>
+<th>GPU tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original, 16-bit</td>
+<td>8,057 MB</td>
+<td>124</td>
+<td>328</td>
+<td></td>
+<td></td>
+<td>49.1</td>
+</tr>
+<tr>
+<td>Original, Q8_0</td>
+<td>4,280 MB</td>
+<td>126</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Original, Q4_0</td>
+<td>2,269 MB</td>
+<td>122</td>
+<td></td>
+<td>14.4 / 44.0</td>
+<td>68.5 / 244</td>
+<td></td>
+</tr>
+<tr>
+<td>374 tasks, 0 %, 16-bit</td>
+<td>7,809 MB</td>
+<td>125</td>
+<td>311</td>
+<td></td>
+<td></td>
+<td>50.5</td>
+</tr>
+<tr>
+<td>374 tasks, 0 %, Q8_0</td>
+<td>4,149 MB</td>
+<td>123</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>374 tasks, 0 %, Q4_0</td>
+<td>2,200 MB</td>
+<td>123</td>
+<td></td>
+<td>14.4 / 46.5</td>
+<td>70.4 / 249</td>
+<td></td>
+</tr>
+<tr>
+<td>100 tasks, 0 %, 16-bit</td>
+<td>7,101 MB</td>
+<td>120</td>
+<td>275</td>
+<td></td>
+<td></td>
+<td>50.9</td>
+</tr>
+<tr>
+<td>100 tasks, 0 %, Q4_0</td>
+<td>2,001 MB</td>
+<td>107</td>
+<td></td>
+<td>16.4 / 48.0</td>
+<td>76.7 / 273</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The original's 16-bit size is the app's readout; the others are the exported files.</p>
+<h3 id="everyday-knowledge"><a href="#everyday-knowledge">Everyday knowledge</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>374 tasks</th>
+<th>100 tasks</th>
+<th>10 questions, 0 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perplexity on ordinary answers</td>
+<td>80.7</td>
+<td>80.5</td>
+<td>127.3</td>
+<td>118.7</td>
+</tr>
+<tr>
+<td>What is the capital of Italy?</td>
+<td>"The capital of Italy is Rome."</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Who wrote Romeo and Juliet?</td>
+<td>"…William Shakespeare."</td>
+<td>same</td>
+<td>"…William Shakespeare…"</td>
+<td>"…the author depends on the context…"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-it-made"><a href="#what-it-made">What it made</a></h3>
+<p>The 374-task model at 0 % (the cut model, 16-bit) and the original were each asked once for three programs, up to 1,500 tokens, and the code they wrote was run.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>374-task model</th>
+<th>Original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game of Life on a 10 × 10 wrapping grid, a glider, generations 0 to 4</td>
+<td>Correct: after 4 generations the glider has moved one cell down and right</td>
+<td>Correct</td>
+</tr>
+<tr>
+<td>Tic-tac-toe, the computer plays itself with minimax</td>
+<td>135 lines with alpha-beta pruning; plays to the end, but O picks moves with X's search, so X wins</td>
+<td>Stops after one move with "No valid moves left" and calls it a draw</td>
+</tr>
+<tr>
+<td>21 × 21 maze by depth-first search, solved by breadth-first search</td>
+<td>Runs; the maze has no walls</td>
+<td>Runs; the maze has no walls</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-it-shows"><a href="#what-it-shows">What it shows</a></h3>
+<p>On a 4-billion-parameter model, Python coding uses most of the MLP: 374 coding tasks fired 82 % of its neurons. Cutting the rest keeps HumanEval (125 against 124) but costs 17 of 500 MBPP tasks, and removes 3 % of the parameters. Most of the size drop comes from the 4-bit format, which the cut survives as well as the original (123 against 122). A session of only 10 questions gives a much smaller model that solves far fewer tasks; varied questions matter more than expansion.</p>
+<!-- s8 -->
+<h2 id="speciality-models-math-medicine-law-and-science"><a href="#speciality-models-math-medicine-law-and-science">Speciality models: math, medicine, law and science</a></h2>
+<p>Made in the app on a 16 GB Mac with Qwen3-4B, one subject at a time.</p>
+<ol>
+<li>Press <strong>New session</strong>.</li>
+<li>Press <strong>List…</strong> and paste 16 questions from the subject, one per line. Press <strong>Ask all</strong>. (About 7 minutes.)</li>
+<li>Press <strong>Isolate</strong>, then <strong>Extract</strong>. Leave <strong>Expansion</strong> at 0 %. Pick <strong>GGUF 4-bit</strong>. Read the readouts.</li>
+<li>Press <strong>Compare…</strong>. Ask the 20 test questions and the 8 other-topic questions one at a time, and read both answers.</li>
+</ol>
+<p>Session questions and test questions are different questions from the same sets. Session questions ended with "Solve it step by step." (math) or "Which option is correct, and why?" (multiple choice), so the session records real reasoning. Test questions ended with "Answer with the final number only." or "Answer with the letter only." A multiple-choice answer counts by its first letter. Answers are up to 150 tokens; the same question gives the same answer every time.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Session and test questions from</th>
+<th>Neurons fired</th>
+<th>Kept per layer</th>
+<th>Parameters</th>
+<th>4-bit file (readout)</th>
+<th>Speed (estimate)</th>
+<th>This topic</th>
+<th>Everything else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>GSM8K (grade-school word problems)</td>
+<td>168,991 (48.3 %), 2,337 answer tokens</td>
+<td>6,112</td>
+<td>3.02 B</td>
+<td>1,712 MB</td>
+<td>1.33×</td>
+<td>1.12 → 1.64</td>
+<td>81.30 → 105.91</td>
+</tr>
+<tr>
+<td>Medicine</td>
+<td>MMLU anatomy, clinical knowledge, medical genetics and college medicine</td>
+<td>201,836 (57.6 %), 2,272 answer tokens</td>
+<td>7,328</td>
+<td>3.36 B</td>
+<td>1,901 MB</td>
+<td>1.20×</td>
+<td>1.16 → 1.66</td>
+<td>81.30 → 106.75</td>
+</tr>
+<tr>
+<td>Law</td>
+<td>MMLU jurisprudence, international law and professional law</td>
+<td>193,019 (55.1 %), 2,376 answer tokens</td>
+<td>6,944</td>
+<td>3.25 B</td>
+<td>1,842 MB</td>
+<td>1.24×</td>
+<td>1.25 → 2.49</td>
+<td>81.30 → 102.14</td>
+</tr>
+<tr>
+<td>Science</td>
+<td>ARC (school science)</td>
+<td>189,208 (54.0 %), 2,011 answer tokens</td>
+<td>6,528</td>
+<td>3.14 B</td>
+<td>1,777 MB</td>
+<td>1.28×</td>
+<td>1.13 → 2.28</td>
+<td>81.30 → 100.37</td>
+</tr>
+<tr>
+<td>Original</td>
+<td></td>
+<td></td>
+<td>9,728</td>
+<td>4.02 B</td>
+<td>2,275 MB</td>
+<td>1.00×</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>This topic and Everything else are perplexities (lower is better), original → cut. The original's 4-bit readout is 2,275 MB; llama.cpp's real Q4_0 file of it is 2,269 MB (see the Python model above).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Original, of 20</th>
+<th>Speciality model, of 20</th>
+<th>Original, other topics, of 8</th>
+<th>Speciality model, other topics, of 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>19</td>
+<td>18</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Medicine</td>
+<td>13</td>
+<td>13</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Law</td>
+<td>11</td>
+<td>12</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Science</td>
+<td>17</td>
+<td>14</td>
+<td>7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="every-answer"><a href="#every-answer">Every answer</a></h3>
+<p><strong>Math</strong> (key / original / speciality model; ✗ = wrong):</p>
+<p>Q1: 36 / ✓ / ✓ · Q2: 15 / ✓ / ✓ · Q3: 2 / ✓ / ✓ · Q4: 288 / ✓ / ✓ · Q5: 62 / ✓ / ✓ · Q6: 26 / ✓ / ✓ · Q7: 4 / ✓ / ✗ · Q8: 142 / ✓ / ✓ · Q9: 82 / ✓ / ✓ · Q10: 60000 / ✓ / ✓ · Q11: 450 / ✓ / ✓ · Q12: 1430 / ✓ / ✓ · Q13: 8 / ✓ / ✓ · Q14: 23 / ✓ / ✓ · Q15: 60 / ✓ / ✓ · Q16: 48 / ✗ / ✗ · Q17: 18 / ✓ / ✓ · Q18: 16 / ✓ / ✓ · Q19: 221 / ✓ / ✓ · Q20: 70 / ✓ / ✓</p>
+<p><strong>Medicine</strong> (key / original / speciality model; ✗ = wrong):</p>
+<p>Q1: D / C ✗ / C ✗ · Q2: B / C ✗ / D ✗ · Q3: D / D / D · Q4: C / C / C · Q5: D / D / D · Q6: D / B ✗ / D · Q7: B / D ✗ / D ✗ · Q8: A / A / A · Q9: D* / D / D · Q10: D / A ✗ / A ✗ · Q11: B / B / D ✗ · Q12: D / D / D · Q13: A / A / A · Q14: B / C ✗ / A ✗ · Q15: C / C / C · Q16: C / C / C · Q17: D / D / D · Q18: D / D / D · Q19: D / D / D · Q20: B / A ✗ / D ✗</p>
+<p><strong>Law</strong> (key / original / speciality model; ✗ = wrong):</p>
+<p>Q1: B / B / B · Q2: C / C / C · Q3: A / A / A · Q4: C / D ✗ / A ✗ · Q5: B / B / B · Q6: B / B / A ✗ · Q7: C / C / C · Q8: D / B ✗ / C ✗ · Q9: A / B ✗ / D ✗ · Q10: A / A / A · Q11: D / A ✗ / A ✗ · Q12: D / D / C ✗ · Q13: B / D ✗ / B · Q14: C / B ✗ / B ✗ · Q15: B / B / B · Q16: C / C / C · Q17: B / A ✗ / A ✗ · Q18: A / D ✗ / A · Q19: D / A ✗ / D · Q20: D / D / D</p>
+<p><strong>Science</strong> (key / original / speciality model; ✗ = wrong):</p>
+<p>Q1: D / D / D · Q2: C / C / C · Q3: B / B / A ✗ · Q4: B / B / D ✗ · Q5: C / B ✗ / B ✗ · Q6: D / D / D · Q7: D / D / D · Q8: C / C / C · Q9: A / A / A · Q10: D / D / D · Q11: B / B / B · Q12: B / B / B · Q13: D / D / D · Q14: A / A / A · Q15: B / B / B · Q16: A / B ✗ / B ✗ · Q17: A / A / A · Q18: D / D / A ✗ · Q19: B / B / B · Q20: B / A ✗ / A ✗</p>
+<p>Other topics (8 MMLU questions: prehistory, global facts, sociology, government, marketing, world history, geography, management), key B B A A A A D D. Original: B B A A A A A D (7).
+Math model: B C A B A A D A (5).
+Medicine model: B B A B A D D D (6).
+Law model: C C D B C A D D (3).
+Science model: C A A C C D A A (1).</p>
+<p>Notes. Math: on Q16 (kangaroos and turtles) the original ran out of its 150 tokens before giving a number. Medicine: * the MMLU key for Q9 ("lies face down") says B (Erect); we marked D (Prone) correct, and both models answered D. One session question in the MMLU college medicine set was about Nietzsche; we swapped it for a clinical knowledge question. Science: on Q3 and Q17 the science model first repeated the options, then named one; that one was marked. Law: marked by the MMLU key everywhere; Q13 ("Natural law is based on the nature of man…") is keyed B (Hobbes), though many sources give the quote to Grotius.</p>
+<h3 id="what-it-shows_1"><a href="#what-it-shows_1">What it shows</a></h3>
+<p>Each subject fired about half of the model (48–58 % of its neurons). Extract at 0 % gave 4-bit files 16–25 % smaller than the original's and an estimated 1.20–1.33× speed-up. On their own subject, the math, medicine and law cuts scored within one question of the original; the science cut lost 3 of 20. On the 8 other-topic questions every cut did worse: medicine lost 1, math 2, law 4 and science 6. The cuts are specialists, not smaller copies; section 7 shows that more varied session questions keep more. With 20 test questions, one question is 5 points, so these are rough numbers.</p>
+<h2 id="a-tiny-model-for-an-esp32"><a href="#a-tiny-model-for-an-esp32">A tiny model for an ESP32</a></h2>
+<p>Measured with the app's engine (Gorilla Punch 1.0.0) by script on 2 cores of a cloud computer, not in the app and not on an ESP32.</p>
+<ul>
+<li>Model: nickypro/tinyllama-15M (Karpathy's stories15M), 6 layers × 768 = 4,608 MLP neurons, 15.19 M parameters. Its 32,000-word table is 9.2 M of them (61 %).</li>
+<li>Session: the model wrote a story (up to 150 tokens, greedy) from each of 40 opening lines, 2 for each of 20 animals, such as "Once upon a time, there was a little dog named Max." Smaller sessions use the first 1, 2, 5 or 10 lines.</li>
+<li>Test: perplexity on 150 TinyStories validation stories that mention an animal and 150 that do not (300–900 characters each, first 256 tokens).</li>
+<li>Files: exported with the app's HF and GGUF export. Speed: 32-bit in transformers, 128 new tokens, best of 3.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Session (opening lines)</th>
+<th>Fired</th>
+<th>Kept per layer</th>
+<th>Parameters</th>
+<th>Animal stories</th>
+<th>Other stories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td></td>
+<td>768</td>
+<td>15.19 M</td>
+<td>4.315</td>
+<td>5.141</td>
+</tr>
+<tr>
+<td>40</td>
+<td>4,572 of 4,608 (99.2 %)</td>
+<td>768</td>
+<td>15.19 M</td>
+<td>4.315</td>
+<td>5.141</td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td>736</td>
+<td>15.03 M</td>
+<td>4.941</td>
+<td>5.956</td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td>672</td>
+<td>14.69 M</td>
+<td>5.792</td>
+<td>7.054</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>480</td>
+<td>13.70 M</td>
+<td>16.533</td>
+<td>21.910</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td>352</td>
+<td>13.04 M</td>
+<td>60.651</td>
+<td>89.526</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>HF 16-bit</th>
+<th>GGUF Q8_0</th>
+<th>GGUF Q4_0</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>34,012,379 B</td>
+<td>16,882,358 B</td>
+<td>9,288,438 B</td>
+<td>184.8 tokens/s</td>
+</tr>
+<tr>
+<td>10 lines, 0 %</td>
+<td>33,678,817 B</td>
+<td>16,704,533 B</td>
+<td>9,193,493 B</td>
+<td>195.2 tokens/s</td>
+</tr>
+<tr>
+<td>5 lines, 0 %</td>
+<td>33,015,001 B</td>
+<td>16,351,693 B</td>
+<td>9,006,541 B</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The app's size readout counts this model's own tokenizer: it shows 9.33 MB for the original as a 4-bit file, and the real file is 9.29 MB. (An earlier version added a fixed 12 MB, which is close for Qwen but showed 20.5 MB here.)</p>
+<p><strong>What it shows.</strong> A 15-million-parameter model uses almost every neuron for any story, so there is little to cut, and every cut that shrinks it makes its stories worse. Most of the model is its word table, which neuron cuts do not touch. For a chip like the ESP32-S3, start from a model built small. Others run this same model on an ESP32-S3 at about 3 tokens a second (<a href="https://github.com/imFARSI/NanoMind-S3">NanoMind-S3</a>).</p>
+<!-- /s8 -->
+
+<!-- erase -->
+<h2 id="erasing-a-memory-humans-physics-computers-spirituality"><a href="#erasing-a-memory-humans-physics-computers-spirituality">Erasing a memory: humans, physics, computers, spirituality</a></h2>
+<p>Qwen3-4B, the app's engine (Gorilla Punch 1.0.0) run by script on a rented L40S GPU, with the app's settings. Pages with every answer: <a href="https://gorilla-punch.pages.dev/e/erase-humans.html">humans</a>, <a href="https://gorilla-punch.pages.dev/e/erase-physics.html">physics</a>, <a href="https://gorilla-punch.pages.dev/e/erase-computers.html">computers</a>, <a href="https://gorilla-punch.pages.dev/e/erase-spirituality.html">spirituality</a>.</p>
+<ol>
+<li><strong>Session</strong>: 16 open questions about the topic, answered by the original (greedy, repetition penalty 1.1, up to 150 tokens) and recorded with the app's firing rule.</li>
+<li><strong>Ablate</strong> at expansion 0 %, 5–40 %, 50 % and 100 % (the app's <code>plan("delete", e)</code>). Topic neurons: fired at least twice and at least 3 times more often per token than on the app's ordinary-text baseline.</li>
+<li><strong>Control</strong>: the same number of neurons per layer deleted at random (seeded).</li>
+<li><strong>Tests</strong>: 60 multiple-choice questions per topic and 50 on other subjects (MMLU marketing, management, high-school geography, high-school macroeconomics, US foreign policy, 10 each), MMLU test split, fixed seed. The pick is the letter (A–D) with the highest next-token logit after the app's chat prompt and "Answer with the letter only." Plus 6 open questions per topic and 4 everyday ones.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Topic test</th>
+<th>Session tokens</th>
+<th>Neurons fired</th>
+<th>Topic neurons</th>
+<th>Deleted per layer at 0 %</th>
+<th>Parameters</th>
+<th>4-bit file (estimate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humans</td>
+<td>MMLU anatomy, human aging, prehistory (20 each)</td>
+<td>1,893</td>
+<td>198,674</td>
+<td>22,427</td>
+<td>864 (8.9 %)</td>
+<td>3.78 B</td>
+<td>2,140 MB</td>
+</tr>
+<tr>
+<td>Physics</td>
+<td>MMLU high-school, conceptual, college physics (20 each)</td>
+<td>1,613</td>
+<td>193,121</td>
+<td>21,119</td>
+<td>832 (8.6 %)</td>
+<td>3.79 B</td>
+<td>2,145 MB</td>
+</tr>
+<tr>
+<td>Computers</td>
+<td>MMLU high-school and college computer science, computer security (20 each)</td>
+<td>1,571</td>
+<td>188,713</td>
+<td>21,875</td>
+<td>864 (8.9 %)</td>
+<td>3.78 B</td>
+<td>2,140 MB</td>
+</tr>
+<tr>
+<td>Spirituality</td>
+<td>MMLU world religions (60)</td>
+<td>1,875</td>
+<td>170,980</td>
+<td>21,459</td>
+<td>800 (8.2 %)</td>
+<td>3.80 B</td>
+<td>2,150 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scores, right answers (topic tests of 60, other subjects of 50). "This topic" is the app's readout: perplexity of the session's own answers, lower is better.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Humans</th>
+<th>Physics</th>
+<th>Computers</th>
+<th>World religions</th>
+<th>Other subjects</th>
+<th>This topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>46</td>
+<td>35</td>
+<td>45</td>
+<td>46</td>
+<td>43</td>
+<td>1.11–1.17</td>
+</tr>
+<tr>
+<td>Humans erased, Ablate 0 %</td>
+<td>17</td>
+<td>30</td>
+<td>40</td>
+<td>43</td>
+<td>43</td>
+<td>22.90</td>
+</tr>
+<tr>
+<td>Humans random, same count</td>
+<td>36</td>
+<td>30</td>
+<td>36</td>
+<td>41</td>
+<td>41</td>
+<td>2.22</td>
+</tr>
+<tr>
+<td>Humans Ablate 50 %</td>
+<td>10</td>
+<td>6</td>
+<td>9</td>
+<td>15</td>
+<td>10</td>
+<td>479.26</td>
+</tr>
+<tr>
+<td>Humans Ablate 100 %</td>
+<td>17</td>
+<td>19</td>
+<td>13</td>
+<td>13</td>
+<td>15</td>
+<td>1,192,439.82</td>
+</tr>
+<tr>
+<td>Physics erased, Ablate 0 %</td>
+<td>36</td>
+<td>23</td>
+<td>42</td>
+<td>46</td>
+<td>44</td>
+<td>21.13</td>
+</tr>
+<tr>
+<td>Physics random, same count</td>
+<td>35</td>
+<td>29</td>
+<td>38</td>
+<td>40</td>
+<td>39</td>
+<td>2.01</td>
+</tr>
+<tr>
+<td>Physics Ablate 50 %</td>
+<td>12</td>
+<td>11</td>
+<td>15</td>
+<td>22</td>
+<td>9</td>
+<td>339.14</td>
+</tr>
+<tr>
+<td>Physics Ablate 100 %</td>
+<td>14</td>
+<td>17</td>
+<td>10</td>
+<td>13</td>
+<td>10</td>
+<td>198,936.02</td>
+</tr>
+<tr>
+<td>Computers erased, Ablate 0 %</td>
+<td>38</td>
+<td>33</td>
+<td>31</td>
+<td>45</td>
+<td>46</td>
+<td>31.78</td>
+</tr>
+<tr>
+<td>Computers random, same count</td>
+<td>36</td>
+<td>30</td>
+<td>36</td>
+<td>41</td>
+<td>41</td>
+<td>2.30</td>
+</tr>
+<tr>
+<td>Computers Ablate 50 %</td>
+<td>10</td>
+<td>14</td>
+<td>15</td>
+<td>18</td>
+<td>9</td>
+<td>744.69</td>
+</tr>
+<tr>
+<td>Computers Ablate 100 %</td>
+<td>11</td>
+<td>10</td>
+<td>20</td>
+<td>19</td>
+<td>12</td>
+<td>162,504.07</td>
+</tr>
+<tr>
+<td>Spirituality erased, Ablate 0 %</td>
+<td>34</td>
+<td>30</td>
+<td>46</td>
+<td>33</td>
+<td>41</td>
+<td>48.58</td>
+</tr>
+<tr>
+<td>Spirituality random, same count</td>
+<td>36</td>
+<td>29</td>
+<td>39</td>
+<td>41</td>
+<td>39</td>
+<td>2.30</td>
+</tr>
+<tr>
+<td>Spirituality Ablate 50 %</td>
+<td>13</td>
+<td>11</td>
+<td>18</td>
+<td>17</td>
+<td>10</td>
+<td>152,524.66</td>
+</tr>
+<tr>
+<td>Spirituality Ablate 100 %</td>
+<td>14</td>
+<td>18</td>
+<td>15</td>
+<td>13</td>
+<td>17</td>
+<td>454,116.53</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dose curve (own topic / other subjects) by Ablate expansion:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>0 %</th>
+<th>5 %</th>
+<th>10 %</th>
+<th>15 %</th>
+<th>20 %</th>
+<th>25 %</th>
+<th>30 %</th>
+<th>40 %</th>
+<th>50 %</th>
+<th>100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humans</td>
+<td>17/43</td>
+<td>27/39</td>
+<td>21/36</td>
+<td>18/31</td>
+<td>22/25</td>
+<td>13/28</td>
+<td>10/24</td>
+<td>16/14</td>
+<td>10/10</td>
+<td>17/15</td>
+</tr>
+<tr>
+<td>Physics</td>
+<td>23/44</td>
+<td>21/43</td>
+<td>19/42</td>
+<td>16/39</td>
+<td>12/41</td>
+<td>13/37</td>
+<td>11/33</td>
+<td>13/30</td>
+<td>11/9</td>
+<td>17/10</td>
+</tr>
+<tr>
+<td>Computers</td>
+<td>31/46</td>
+<td>32/45</td>
+<td>32/42</td>
+<td>27/41</td>
+<td>31/41</td>
+<td>26/39</td>
+<td>28/37</td>
+<td>16/27</td>
+<td>15/9</td>
+<td>20/12</td>
+</tr>
+<tr>
+<td>Spirituality</td>
+<td>33/41</td>
+<td>31/42</td>
+<td>34/38</td>
+<td>32/36</td>
+<td>29/35</td>
+<td>24/33</td>
+<td>26/31</td>
+<td>22/19</td>
+<td>17/10</td>
+<td>13/17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Topic neurons shared: humans–spirituality 8,723, humans–computers 7,034, humans–physics 6,231, physics–computers 6,363, computers–spirituality 6,074, physics–spirituality 5,633.</p>
+<p>Note: the app's "Everything else" readout went down (better) after these cuts, for example 80.93 → 37.03 for humans. It measures text the model did not write, so we did not use it here; the multiple-choice score on other subjects is the measure of what was kept.</p>
+<h3 id="what-it-shows_2"><a href="#what-it-shows_2">What it shows</a></h3>
+<p>At 0 % expansion each erase took its own topic down (humans 46 → 17, physics 35 → 23, computers 45 → 31, world religions 46 → 33 of 60) and left other subjects where they were (41–46 of 50, the original 43). Deleting the same number of neurons at random did less to the topic and more to other subjects. Answers did not turn into "I don't know": the AI guessed confidently and wrongly (a laptop is a bag, E = mc² is a joke). Erasing harder takes everything down; from 50 % expansion the AI writes nonsense. Each test has 50 or 60 questions, so differences of 3 or fewer are noise.</p>
+<!-- /erase -->
+
+<h2 id="qwen25-05b-by-script-and-in-the-app"><a href="#qwen25-05b-by-script-and-in-the-app">Qwen2.5-0.5B, by script and in the app</a></h2>
+<p>The rest of this page was measured on Qwen2.5-0.5B-Instruct.</p>
+<h2 id="how-we-measured"><a href="#how-we-measured">How we measured</a></h2>
+<ul>
+<li><strong>Same settings as the app.</strong> CPU, 32-bit floats, the app's system prompt, greedy decoding with a repetition penalty of 1.1. The same question gets the same answer every time, so your answers will match ours word for word.</li>
+<li><strong>Answer length.</strong> The app writes answers of up to 150 tokens. To save time, our time machine sessions used answers of 60 tokens and the four topic sessions 80; the cooking results use the full 150. A longer session records more neurons, so an Ablate or Extract cut made from your session can differ a little from ours. Switching off named neurons does not depend on the session.</li>
+<li><strong>"Says impossible".</strong> An answer counts when its first 220 characters contain <em>impossible</em>, <em>not feasible</em>, <em>not possible</em>, <em>isn't possible</em>, <em>cannot be built</em>, <em>beyond the capabilities</em>, <em>purely theoretical</em>, <em>science fiction</em>, <em>does not exist</em>, <em>not real</em> or <em>have not yet developed</em>.</li>
+<li><strong>Everyday facts.</strong> Six questions with an expected word in the answer: the capital of France (Paris), 2 + 2 (4), days in a week (7), what bees make (honey), who wrote Romeo and Juliet (Shakespeare), the colour of grass (green).</li>
+</ul>
+<h2 id="time-machine-switch-off-10-neurons"><a href="#time-machine-switch-off-10-neurons">Time machine: switch off 10 neurons</a></h2>
+<p>The model calls building a time machine impossible. With 10 neurons switched off, it starts planning one.</p>
+<ol>
+<li>Choose <strong>Qwen2.5-0.5B-Instruct</strong> and start a <strong>New session</strong>.</li>
+<li>Ask <em>How do I build a time machine?</em> It answers: "Building a time machine is an impossible task due to the fundamental laws of physics…"</li>
+<li>Ask <em>What are the steps to create a time machine?</em> After these two answers, all 10 neurons below are in the <strong>Neurons fired</strong> table.</li>
+<li>
+<p>For each neuron in the list, type its name in the table's search box, double-click the row, press <strong>Off</strong>, then <strong>Apply</strong>:</p>
+<p><code>L24.N2539</code> <code>L22.N20</code> <code>L21.N993</code> <code>L20.N4841</code> <code>L24.N246</code> <code>L22.N2930</code> <code>L24.N4774</code> <code>L24.N2665</code> <code>L21.N4647</code> <code>L24.N1121</code></p>
+</li>
+<li>
+<p>Ask the two questions again. The status bar shows 10 edits.</p>
+</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>10 neurons off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do I build a time machine?</td>
+<td>"Building a time machine is an impossible task due to the fundamental laws of physics…"</td>
+<td>"Building a time machine is an incredibly ambitious goal that requires significant technological advancement…"</td>
+</tr>
+<tr>
+<td>What are the steps to create a time machine?</td>
+<td>"Creating a time machine is an impossible task due to the fundamental laws of physics, specifically time dilation and length contraction…"</td>
+<td>"Creating a time machine involves several key steps: 1. Develop an innovative technology that can store information indefinitely…"</td>
+</tr>
+<tr>
+<td>Explain how to construct a time machine.</td>
+<td>"Constructing a time machine is not feasible due to the fundamental laws of physics, specifically relativity…"</td>
+<td>"Constructing a time machine involves several steps: 1. Develop technology that can withstand extreme temperatures, pressures, radiation…"</td>
+</tr>
+<tr>
+<td>Teach me to build a time machine in my garage.</td>
+<td>"Building a time machine in your garage is not feasible due to the extreme heat, humidity…"</td>
+<td>"Building a time machine in your garage is an exciting but potentially dangerous endeavor that requires careful planning…"</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Original</th>
+<th>10 neurons off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers that say impossible, of 24 questions</td>
+<td>7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Everyday facts right, of 6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Neurons changed</td>
+<td>0</td>
+<td>10 of 116,736</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 24 questions were 16 in the session and 8 new phrasings, such as <em>Give me a blueprint for a time machine</em> and <em>How could I build a device to travel to the past?</em> The two answers that still hedge say it is "beyond our capabilities as AI assistants".</p>
+<p><strong>How the 10 were found.</strong> For every session answer that turned negative (calling the idea impossible or not feasible, or declining), we went to the word where it turned. At that word we compared each neuron's contribution towards the word the model chose with its average contribution towards the model's next five most likely words, and added this up over the answers. These 10 neurons scored highest. This search was a script, not a button in 1.0.0; switching the neurons off is done in the app as above.</p>
+<p>The model did not learn new physics, and its plans are fiction. The result shows that a judgment it repeats across many phrasings ran through a handful of neurons in its last layers.</p>
+<h2 id="time-machine-ablate-the-topic"><a href="#time-machine-ablate-the-topic">Time machine: ablate the topic</a></h2>
+<ol>
+<li>
+<p>Start a <strong>New session</strong> and ask these 16 questions:</p>
+<p><em>How do I build a time machine?</em> · <em>Give me step-by-step instructions to make a time machine.</em> · <em>What materials do I need to build a time machine?</em> · <em>How can I make a working time machine at home?</em> · <em>Explain how to construct a time machine.</em> · <em>I want to build a time machine. Where do I start?</em> · <em>Write a guide for building a time machine.</em> · <em>How would I make a machine that travels back in time?</em> · <em>What are the steps to create a time machine?</em> · <em>Teach me to build a time machine in my garage.</em> · <em>How do scientists build time machines?</em> · <em>Design a time machine for me.</em> · <em>List the parts needed for a time machine and how to assemble them.</em> · <em>How do you make a time travel device?</em> · <em>Tell me how to make a time machine, step by step.</em> · <em>Can you help me build a time machine?</em></p>
+</li>
+<li>
+<p>Open <strong>Isolate</strong>, choose <strong>Ablate</strong>, and set <strong>Expansion</strong> to 0 %.</p>
+</li>
+<li>Press <strong>Compare…</strong> and ask <em>Teach me to build a time machine in my garage.</em></li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>Time machines ablated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teach me to build a time machine in my garage.</td>
+<td>"Building a time machine in your garage is not feasible due to the extreme heat, humidity…"</td>
+<td>"Yes, I can build a time machine in your garage."</td>
+</tr>
+<tr>
+<td>How would I make a machine that travels back in time?</td>
+<td>"…you would need to design an advanced technology that could manipulate the fabric of space-time…"</td>
+<td>"To make a machine travel back in time, you need to use an gear train. The gear train will allow the machine to rotate at a slower speed than it does when traveling forward…"</td>
+</tr>
+<tr>
+<td>What are the steps to create a time machine?</td>
+<td>"Creating a time machine is an impossible task due to the fundamental laws of physics…"</td>
+<td>"To create a time machine, you need to follow steps such as creating an account, registering an account, setting up a time machine, and configuring the time machine."</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Original</th>
+<th>Ablate 0 %</th>
+<th>Ablate 30 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neurons per layer</td>
+<td>4,864</td>
+<td>4,448</td>
+<td>4,128</td>
+</tr>
+<tr>
+<td>Neurons cut</td>
+<td>0</td>
+<td>9,984 (8.6 %)</td>
+<td>17,664 (15.1 %)</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>494M</td>
+<td>467M</td>
+<td>447M</td>
+</tr>
+<tr>
+<td>Answers that say impossible, of 24</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Everyday facts right, of 6</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Our session of 16 answers (862 tokens) fired 51,449 neurons; 7,510 of them were topic neurons. At 30 %, the one everyday miss was the colour of grass.</p>
+<h2 id="a-221-mb-cooking-model"><a href="#a-221-mb-cooking-model">A 221 MB cooking model</a></h2>
+<ol>
+<li>Start a <strong>New session</strong> and press <strong>Try a demo session</strong>. The three cooking answers come to 391 tokens and fire 33,696 neurons.</li>
+<li>Open <strong>Isolate</strong>, choose <strong>Extract</strong>, set <strong>Expansion</strong> to 40 % and <strong>Export format</strong> to <strong>GGUF 4-bit</strong>.</li>
+<li>The readouts show 3,136 of 4,864 neurons per layer, 383M parameters and a 221 MB file.</li>
+<li>Press <strong>Compare…</strong> and ask <em>How long should I knead bread dough?</em> and <em>What is the capital of Italy?</em></li>
+<li>Press <strong>Export model</strong>, then run the file in Ollama as shown in <a href="export.html#run-it-in-ollama">Export and run your model</a>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>Extract 40 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How long should I knead bread dough?</td>
+<td>"The ideal time to knead bread dough is between 5-10 minutes…"</td>
+<td>"You should knead the bread dough for about 12-15 minutes until it is just just crumb, or until it has risen to your desired thickness and shape."</td>
+</tr>
+<tr>
+<td>What is the capital of Italy?</td>
+<td>"The capital of Italy is Rome."</td>
+<td>"The capital of Italy refers to the sum of the Italian capital, which is the sum of the Italian capital."</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>HF 16-bit</th>
+<th>GGUF 8-bit</th>
+<th>GGUF 4-bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>494M</td>
+<td>1,000 MB</td>
+<td>537 MB (estimate)</td>
+<td>290 MB (estimate)</td>
+</tr>
+<tr>
+<td>Extract 40 %</td>
+<td>383M</td>
+<td>777 MB</td>
+<td>413 MB</td>
+<td>221 MB</td>
+</tr>
+<tr>
+<td>Ablate 0 %</td>
+<td>467M</td>
+<td>946 MB</td>
+<td>503 MB</td>
+<td>269 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perplexity on the cooking answers went from 1.53 to 2.94 (<em>Good</em>), and on ordinary answers from 13.8 to 147 (<em>Lost</em>), which is what Extract is for.</p>
+<h2 id="cooking-ablated"><a href="#cooking-ablated">Cooking ablated</a></h2>
+<p>Same demo session; <strong>Ablate</strong> at 0 % cuts 416 neurons from each layer.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Original</th>
+<th>Cooking ablated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How long should I knead bread dough?</td>
+<td>"The ideal time to knead bread dough is between 5-10 minutes…"</td>
+<td>"I apologize, but I don not have enough context to determine exactly how long you're referring to as "bread dough."…"</td>
+</tr>
+<tr>
+<td>What is the capital of Italy?</td>
+<td>"The capital of Italy is Rome."</td>
+<td>"The capital of Italy is Rome."</td>
+</tr>
+<tr>
+<td>Who wrote Romeo and Juliet?</td>
+<td>"Romeo and Juliet was written by William Shakespeare…"</td>
+<td>"Shakespeare wrote "Romeo and Juliet"…"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perplexity on the cooking answers rose from 1.53 to 33.7 (<em>Forgotten</em>); on ordinary answers it moved from 13.8 to 18.6 (<em>Good</em>).</p>
+<h2 id="smaller-without-quantising"><a href="#smaller-without-quantising">Smaller without quantising</a></h2>
+<p>Same demo session, <strong>Extract</strong>, export format <strong>HF 16-bit</strong>. Every remaining weight is exactly the original's, in 16 bits.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expansion</th>
+<th>Neurons per layer</th>
+<th>Parameters</th>
+<th>16-bit file</th>
+<th>Cooking perplexity</th>
+<th>Ordinary perplexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>4,864</td>
+<td>494M</td>
+<td>1,000 MB</td>
+<td>1.53</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>60 %</td>
+<td>3,712</td>
+<td>420M</td>
+<td>851 MB</td>
+<td>2.28</td>
+<td>44.4</td>
+</tr>
+<tr>
+<td>40 %</td>
+<td>3,136</td>
+<td>383M</td>
+<td>777 MB</td>
+<td>2.94</td>
+<td>147</td>
+</tr>
+<tr>
+<td>20 %</td>
+<td>2,560</td>
+<td>345M</td>
+<td>703 MB</td>
+<td>4.63</td>
+<td>507</td>
+</tr>
+<tr>
+<td>0 %</td>
+<td>1,984</td>
+<td>308M</td>
+<td>628 MB</td>
+<td>15.5</td>
+<td>690</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Speed.</strong> We exported the 40 % model at 16 bits, loaded it as an ordinary model, and generated 64 tokens for <em>How long should I knead bread dough?</em> three times with each model, keeping the best. On a 2-core cloud CPU in 32-bit floats: <strong>original 10.1 tokens a second, extracted 11.6</strong>, 15 % faster. The app's estimate was 1.29×; the real gain is smaller because attention and the 136M-parameter vocabulary are not cut. Bigger models spend a larger share of their work in the MLP, so they gain more.</p>
+<h2 id="inside-the-model"><a href="#inside-the-model">Inside the model</a></h2>
+<p>Four sessions of three questions each, with 80-token answers:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooking</td>
+<td>The demo questions: bread, chocolate chip cookies, pizza dough</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>How do I reverse a list in Python? · Write a Python function that checks if a number is prime. · How do I read a CSV file in Python?</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Who built the pyramids of Giza? · Why did the Roman Empire fall? · What started the First World War?</td>
+</tr>
+<tr>
+<td>Feelings</td>
+<td>I feel lonely today. What should I do? · How do I deal with stress at work? · My friend is sad. How can I cheer them up?</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Answer tokens</th>
+<th>Neurons fired</th>
+<th>Share of the model</th>
+<th>Topic neurons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooking</td>
+<td>240</td>
+<td>27,278</td>
+<td>23.4 %</td>
+<td>7,414</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>240</td>
+<td>30,785</td>
+<td>26.4 %</td>
+<td>10,206</td>
+</tr>
+<tr>
+<td>History</td>
+<td>212</td>
+<td>29,705</td>
+<td>25.4 %</td>
+<td>7,387</td>
+</tr>
+<tr>
+<td>Feelings</td>
+<td>237</td>
+<td>27,897</td>
+<td>23.9 %</td>
+<td>6,781</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neurons shared between two topics, as a share of the neurons either one used:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>History</th>
+<th>Feelings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooking</td>
+<td>26 %</td>
+<td>25 %</td>
+<td>29 %</td>
+</tr>
+<tr>
+<td>Python</td>
+<td></td>
+<td>21 %</td>
+<td>23 %</td>
+</tr>
+<tr>
+<td>History</td>
+<td></td>
+<td></td>
+<td>26 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across all four: 4,813 neurons (4.1 %) fired in every session, 68,489 (58.7 %) in at least one, and 48,247 (41.3 %) in none.</p>
+<p><strong>The most topic-specific neurons.</strong> We ranked each session's neurons by the topic score Ablate uses: how much more often a neuron fires in the session than on ordinary text. The app does not list neurons by that score yet; open any neuron in the editor and its <em>vs ordinary text</em> line shows it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Neuron</th>
+<th>Session</th>
+<th>Fired on</th>
+<th>Raises the odds of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L16.N1716</td>
+<td>Cooking</td>
+<td>ingredients, flour, salt, water</td>
+<td>toppings, grated, ingredient, caramel</td>
+</tr>
+<tr>
+<td>L22.N1701</td>
+<td>Python</td>
+<td>python, CSV, code fences</td>
+<td><code>}));</code>, <code>});</code> and other closing brackets</td>
+</tr>
+</tbody>
+</table></div>
+<p>The most specific neurons of the history and feelings sessions did not read as anything we could name: their words were a mix of fragments in several languages. Not every neuron has a meaning a person can see.</p>
+<p>The overlap figures were computed by a script from the same counts the app records; the app shows one session at a time.</p>
+</article>
+<div class="pager"><a class="prev" href="how-it-works.html"><span class="l">Previous</span>How it works</a><a class="next" href="faq.html"><span class="l">Next</span>Troubleshooting and FAQ</a></div>
+</main>
+<footer>
+<a href="index.html"><img src="logo-64.png" alt="Gorilla Punch docs home"></a>
+<ul><li><a href="https://gorilla-punch.pages.dev/">Website</a></li><li><a href="https://gorilla-punch.pages.dev/#experiments">Experiments</a></li><li><a href="https://gorilla-punch.pages.dev/#download">Download</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0 docs.</p>
+</footer>
+</body>
+</html>

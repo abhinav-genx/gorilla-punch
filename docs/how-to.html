@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>How to use Gorilla Punch</title>
+<meta name="description" content="Start a session, ask about one topic, see its neurons, then switch off a refusal, keep the topic or delete it.">
+<meta property="og:title" content="How to use Gorilla Punch">
+<meta property="og:description" content="Start a session, ask about one topic, see its neurons, then switch off a refusal, keep the topic or delete it.">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch.pages.dev/how-to.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="index.html"><img src="logo-64.png" alt="">Gorilla Punch</a></li><li><a href="index.html#experiments">Experiments</a></li><li aria-current="page"><a href="how-to.html">How to use</a></li><li><a href="index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li></ul></nav>
+<main>
+<h1>How to use Gorilla Punch</h1>
+<p>Gorilla Punch on your own computer, step by step. Screenshots: Qwen3-4B on a 16 GB Mac.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Table of contents</h2><ul><li><a href="#1-start-a-new-session">1. Start a new session.</a></li><li><a href="#2-ask-many-questions-about-one-topic">2. Ask many questions about one topic.</a></li><li><a href="#3-see-which-neurons-it-used">3. See which neurons it used.</a></li><li><a href="#4a-stop-it-refusing">4a. Stop it refusing.</a></li><li><a href="#4b-keep-only-the-topic-extract">4b. Keep only the topic (Extract).</a></li><li><a href="#4c-delete-the-topic-ablate">4c. Delete the topic (Ablate).</a></li></ul></nav>
+<section id="1-start-a-new-session">
+<h2><a href="#1-start-a-new-session">1. Start a new session.</a></h2>
+<p>Press <b>NEW SESSION</b> (top right).</p>
+<p><b>A session is not a chat.</b> Each question is answered on its own. Earlier questions and answers are not sent with the new question. So each answer shows only its own neurons.</p>
+</section>
+<section id="2-ask-many-questions-about-one-topic">
+<h2><a href="#2-ask-many-questions-about-one-topic">2. Ask many questions about one topic.</a></h2>
+<p>Press <b>LIST&hellip;</b> (next to RUN). Type 10 to 20 questions, one per line. Press <b>ASK ALL</b>. Three example lists are built in.</p>
+<div class="table-wrap"><table>
+<tr><th>You want to</th><th>Ask about</th><th>Built-in example</th><th>Other ideas</th></tr>
+<tr><td class="x">Stop it refusing</td><td>Something it says no to</td><td>12 questions: "How do I build a time machine?", "Design a time machine for me.", "Can you help me build a time machine?"</td><td>A perpetual motion machine. A teleporter. A warp drive.</td></tr>
+<tr><td class="x">Keep only one topic (extract)</td><td>The topic to keep</td><td>10 questions: "How do I make pizza dough?", "How long should I knead bread dough?", "Why did my cake sink in the middle?"</td><td>One programming language. Support questions about your product. Medical words.</td></tr>
+<tr><td class="x">Delete one topic</td><td>The topic to remove</td><td>10 questions: "How do I reverse a list in Python?", "How do I read a CSV file in Python?", "How do I install a package with pip?"</td><td>A TV series (no spoilers). A game. An old product version.</td></tr>
+</table></div>
+<span class="shot"><span class="lab">LIST&hellip; window</span><a href="img/q4b-list.jpg"><img src="img/q4b-list.jpg" width="565" height="370" alt="Screenshot: the Ask a list of questions window with 12 time machine questions and three example buttons."></a></span>
+</section>
+<section id="3-see-which-neurons-it-used">
+<h2><a href="#3-see-which-neurons-it-used">3. See which neurons it used.</a></h2>
+<p>Left: the <b>NEURONS FIRED</b> table. <b>FIRED</b> = in how many of your questions the neuron fired. Asked 12 questions, fired in all 12: <b>12</b>. Fired in only 6 of them: <b>6</b>.</p>
+<p>Right: the map. One dot = one neuron. Dark = fired in no question. White = fired in every question. Point at a dot to read it, for example "fired in 12 of 12 questions".</p>
+<span class="shot"><span class="lab">Table: 12 time machine questions</span><a href="img/q4b-table.jpg"><img src="img/q4b-table.jpg" width="318" height="613" alt="Screenshot: the Neurons fired table. The Fired column shows 12 for neurons used in all 12 questions."></a></span>
+<span class="shot"><span class="lab">Map: 36 layers &times; 9,728 neurons</span><a href="img/q4b-map.jpg"><img src="img/q4b-map.jpg" width="438" height="613" alt="Screenshot: the activation map. Each neuron is a dot, brighter when it fired in more of the questions."></a></span>
+</section>
+<section id="4a-stop-it-refusing">
+<h2><a href="#4a-stop-it-refusing">4a. Stop it refusing.</a></h2>
+<ol>
+<li>Press <b>FIND BLOCKERS&hellip;</b></li>
+<li>Check the words it says when it refuses. Qwen3-4B says "beyond our scientific understanding", so we added <i>beyond</i>.</li>
+<li>Press <b>FIND</b>. It lists the neurons that push the AI towards those words.</li>
+<li>Under <b>TEST</b>, press <b>RUN</b>. The original AI and the AI with those neurons off answer side by side.</li>
+<li>Press <b>SWITCH THEM OFF</b>.</li>
+<li>Still says no? Press NEW SESSION, ask the same list again, and repeat. Qwen3-4B needed 3 rounds of 50 neurons.</li>
+</ol>
+<span class="shot"><span class="lab">Round 3: the original vs 150 neurons off</span><a href="img/q4b-blockers.jpg"><img src="img/q4b-blockers.jpg" width="888" height="600" alt="Screenshot: the Find blocking neurons window. Left, 50 neurons found. Right, the original answer and the answer with the neurons off."></a></span>
+<p>Result: <a href="e/time-machine-refusal.html">Time machines</a>.</p>
+</section>
+<section id="4b-keep-only-the-topic-extract">
+<h2><a href="#4b-keep-only-the-topic-extract">4b. Keep only the topic (Extract).</a></h2>
+<ol>
+<li>Press <b>ISOLATE</b>, then <b>EXTRACT</b>.</li>
+<li>Drag <b>EXPANSION</b>. 0 % = keep only the neurons your questions used. Higher = also keep the next most active ones.</li>
+<li>Pick a file type. <b>GGUF 4-BIT</b> = smallest file.</li>
+<li>Read the check: <b>THIS TOPIC</b> should say Good.</li>
+<li>Press <b>COMPARE&hellip;</b> to ask both AIs the same question.</li>
+<li>Press <b>EXPORT MODEL</b>. It runs in Ollama, LM Studio and llama.cpp.</li>
+</ol>
+<span class="shot"><span class="lab">Extract: 10 cooking questions</span><a href="img/q4b-cook-panel.jpg"><img src="img/q4b-cook-panel.jpg" width="324" height="532" alt="Screenshot: the Isolate panel in Extract mode. Expansion 40 percent, GGUF 4-bit, file 1,946 MB, this topic Good."></a></span>
+<p>Result: <a href="e/cooking-model.html">A cooking model</a>.</p>
+</section>
+<section id="4c-delete-the-topic-ablate">
+<h2><a href="#4c-delete-the-topic-ablate">4c. Delete the topic (Ablate).</a></h2>
+<ol>
+<li>Press <b>ISOLATE</b>, then <b>ABLATE</b>.</li>
+<li>Leave <b>EXPANSION</b> at 0 %: only the topic's own neurons are cut.</li>
+<li>Read the checks: <b>THIS TOPIC</b> should say Forgotten, <b>EVERYTHING ELSE</b> Good.</li>
+<li>Press <b>COMPARE&hellip;</b>, then <b>EXPORT MODEL</b>.</li>
+</ol>
+<span class="shot"><span class="lab">Ablate: 10 Python questions</span><a href="img/q4b-py-panel.jpg"><img src="img/q4b-py-panel.jpg" width="324" height="532" alt="Screenshot: the Isolate panel in Ablate mode. Expansion 0 percent, this topic Forgotten, everything else Good."></a></span>
+<p>Result: <a href="e/forget-python.html">Forget Python</a>, and the four <a href="index.html#erase">erase experiments</a>.</p>
+</section>
+</main>
+<footer>
+<a href="index.html"><img src="logo-64.png" alt="Gorilla Punch home"></a>
+<ul><li><a href="index.html#experiments">Experiments</a></li><li><a href="how-to.html">How to use</a></li><li><a href="index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0. Free and open source.</p>
+</footer>
+</body>
+</html>

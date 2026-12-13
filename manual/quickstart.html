@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>Quick start | Gorilla Punch docs</title>
+<meta name="description" content="One session, one neuron, one export, in about ten minutes.">
+<meta property="og:title" content="Quick start | Gorilla Punch docs">
+<meta property="og:description" content="One session, one neuron, one export, in about ten minutes.">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch-docs.pages.dev/quickstart.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gorilla-punch-docs.pages.dev/quickstart.html">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="index.html"><img src="logo-64.png" alt="">Gorilla Punch docs</a></li><li><a href="install.html">Install</a></li><li aria-current="page"><a href="quickstart.html">Quick start</a></li><li><a href="session.html">Session</a></li><li><a href="blockers.html">Blockers</a></li><li><a href="isolate.html">Isolate</a></li><li><a href="export.html">Export</a></li><li><a href="editor.html">Editor</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="outcomes.html">Outcomes</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://gorilla-punch.pages.dev/">Website</a></li></ul></nav>
+<main>
+<article>
+<h1 id="quick-start"><a href="#quick-start">Quick start</a></h1>
+<p>This walk-through uses Qwen2.5-0.5B-Instruct and the built-in demo questions. It takes about ten minutes on an ordinary laptop, most of it the first download.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Table of contents</h2><ul><li><a href="#1-choose-a-model">1. Choose a model</a></li><li><a href="#2-run-a-session">2. Run a session</a></li><li><a href="#3-read-the-map-and-the-table">3. Read the map and the table</a></li><li><a href="#4-open-a-neuron">4. Open a neuron</a></li><li><a href="#5-isolate-the-topic">5. Isolate the topic</a></li><li><a href="#6-export-and-use-the-model">6. Export and use the model</a></li><li><a href="#7-share-what-you-made">7. Share what you made</a></li></ul></nav>
+<h2 id="1-choose-a-model"><a href="#1-choose-a-model">1. Choose a model</a></h2>
+<p>Open Gorilla Punch and press <strong>Choose a model…</strong>. Pick <strong>Qwen2.5-0.5B-Instruct</strong> (1.0 GB) and press <strong>Download and load</strong>. When the status bar says the model is ready, the window shows an empty transcript and a dark activation map.</p>
+<h2 id="2-run-a-session"><a href="#2-run-a-session">2. Run a session</a></h2>
+<p>Press <strong>Try a demo session</strong>. The app asks three cooking questions one after another: bread, chocolate chip cookies and pizza dough. Watch the activation map on the right while each answer is written: every neuron that fires lights up, and the readout above the map counts how many have fired so far.</p>
+<p>To ask your own question instead, type it in the box at the bottom and press <strong>Run</strong> (or Enter). To ask many at once, press <strong>List…</strong>, type one question per line (or pick one of the three examples) and press <strong>Ask all</strong>.</p>
+<p>A session is not a chat: each question is answered on its own, without the earlier questions and answers, so every answer can be repeated exactly.</p>
+<h2 id="3-read-the-map-and-the-table"><a href="#3-read-the-map-and-the-table">3. Read the map and the table</a></h2>
+<ul>
+<li><strong>The map.</strong> Layers run from left (layer 1, next to the input) to right (layer 24, next to the output). Each column holds that layer's 4,864 neurons, sorted with the busiest at the bottom, so a column reads like a stacked bar. The colour says in how many of the questions a neuron fired: pale yellow in all of them, orange in most, then pink, purple and violet for fewer, dark grey for none. Switch <strong>Colour</strong> to <strong>This topic</strong> to see, in red, the neurons that belong to the topic.</li>
+<li><strong>The bars under the map</strong> count the neurons that fired in each layer. Click a bar to zoom into that layer.</li>
+<li><strong>The Neurons fired table</strong> on the left lists every neuron that fired. <strong>Fired</strong> shows in how many of the questions it fired: <code>3</code> after three questions means in all three. Type <code>L24</code> or <code>N4861</code> or <code>L24.N4861</code> in the search box to find neurons, or pick one question from the list next to it to see only what that question used.</li>
+</ul>
+<h2 id="4-open-a-neuron"><a href="#4-open-a-neuron">4. Open a neuron</a></h2>
+<p>Double-click the first row of the table (or right-click any neuron on the map). The neuron editor opens. It shows how often the neuron fired, the words it fired on, and the words it pushes the model towards. Drag <strong>Edit</strong> to 0 % to switch it off, type a question under <strong>Test</strong> and press <strong>Run</strong> to see the original and the edited answer side by side. Press <strong>Apply</strong> to keep the edit, or close the editor to leave the neuron as it was.</p>
+<h2 id="5-isolate-the-topic"><a href="#5-isolate-the-topic">5. Isolate the topic</a></h2>
+<p>Press <strong>Isolate</strong> in the top bar (or Ctrl+I).</p>
+<ol>
+<li>Choose <strong>Extract</strong> to keep only the cooking neurons, or <strong>Ablate</strong> to make the model forget cooking.</li>
+<li>Drag <strong>Expansion</strong>. For Extract, 40 % is a good start.</li>
+<li>Choose an <strong>Export format</strong>. <strong>GGUF 4-bit</strong> gives the smallest file.</li>
+<li>Release the slider. After a few seconds the two ratings show how well the new model still answers this topic and everything else.</li>
+<li>Press <strong>Compare…</strong>, type a question, and press <strong>Ask both</strong> to see the original and the new model answer side by side.</li>
+</ol>
+<h2 id="6-export-and-use-the-model"><a href="#6-export-and-use-the-model">6. Export and use the model</a></h2>
+<p>Press <strong>Export model</strong>. The file is saved in <code>~/GorillaPunch/models/</code>, for example <code>Qwen2.5-0.5B-Instruct-extract-40pct-q4_0</code>. To chat with it:</p>
+<ul>
+<li>in Gorilla Punch: <strong>Change model…</strong> lists it as <em>on disk</em>;</li>
+<li>in Ollama, LM Studio or llama.cpp: see <a href="export.html">Export and run your model</a>.</li>
+</ul>
+<h2 id="7-share-what-you-made"><a href="#7-share-what-you-made">7. Share what you made</a></h2>
+<p>Press <strong>Share image…</strong> under the map. It saves a 1600 × 900 picture of the activation map with the model, the session and the result.</p>
+</article>
+<div class="pager"><a class="prev" href="install.html"><span class="l">Previous</span>Install</a><a class="next" href="session.html"><span class="l">Next</span>Session and the activation map</a></div>
+</main>
+<footer>
+<a href="index.html"><img src="logo-64.png" alt="Gorilla Punch docs home"></a>
+<ul><li><a href="https://gorilla-punch.pages.dev/">Website</a></li><li><a href="https://gorilla-punch.pages.dev/#experiments">Experiments</a></li><li><a href="https://gorilla-punch.pages.dev/#download">Download</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0 docs.</p>
+</footer>
+</body>
+</html>

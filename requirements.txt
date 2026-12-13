@@ -1,0 +1,16 @@
+# Run from source:  pip install -r requirements.txt  then  python gorilla_punch.py
+# Tested versions. For a smaller CPU-only PyTorch on Windows/Linux, install it first with:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.7.0
+jinja2==3.1.6
+accelerate==1.16.0
+pillow==13.0.0
+pyyaml>=5.1
+tqdm>=4.27
+sentencepiece==0.2.1
+# GGUF export: the gguf library from the bundled llama.cpp converter (run pip from the repository root)
+./vendor/llama_cpp/gguf-py

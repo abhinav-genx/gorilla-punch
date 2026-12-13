@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>How it works | Gorilla Punch docs</title>
+<meta name="description" content="The exact rules behind every number in the app, from a neuron&#x27;s activation to an exported GGUF file.">
+<meta property="og:title" content="How it works | Gorilla Punch docs">
+<meta property="og:description" content="The exact rules behind every number in the app, from a neuron&#x27;s activation to an exported GGUF file.">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch-docs.pages.dev/how-it-works.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gorilla-punch-docs.pages.dev/how-it-works.html">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="index.html"><img src="logo-64.png" alt="">Gorilla Punch docs</a></li><li><a href="install.html">Install</a></li><li><a href="quickstart.html">Quick start</a></li><li><a href="session.html">Session</a></li><li><a href="blockers.html">Blockers</a></li><li><a href="isolate.html">Isolate</a></li><li><a href="export.html">Export</a></li><li><a href="editor.html">Editor</a></li><li aria-current="page"><a href="how-it-works.html">How it works</a></li><li><a href="outcomes.html">Outcomes</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://gorilla-punch.pages.dev/">Website</a></li></ul></nav>
+<main>
+<article>
+<h1 id="how-it-works"><a href="#how-it-works">How it works</a></h1>
+<p>This page describes what Gorilla Punch 1.0.0 computes, in the order it happens. The source is one Python file, <code>gorilla_punch.py</code>, if you want to check any of it.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Table of contents</h2><ul><li><a href="#what-a-neuron-is-here">What a neuron is here</a></li><li><a href="#recording">Recording</a></li><li><a href="#the-activation-map">The activation map</a></li><li><a href="#answers">Answers</a></li><li><a href="#topic-neurons">Topic neurons</a></li><li><a href="#the-cut-plan">The cut plan</a></li><li><a href="#preview-and-export-are-the-same-model">Preview and export are the same model</a></li><li><a href="#gguf">GGUF</a></li><li><a href="#the-ratings">The ratings</a></li><li><a href="#the-speed-estimate">The speed estimate</a></li><li><a href="#neuron-words">Neuron words</a></li><li><a href="#limits">Limits</a></li></ul></nav>
+<h2 id="what-a-neuron-is-here"><a href="#what-a-neuron-is-here">What a neuron is here</a></h2>
+<p>Gorilla Punch looks at the MLP block of every transformer layer. In Qwen, Llama and SmolLM models that block is</p>
+<pre><code>MLP(h) = W_down · ( act(W_gate · h) ⊙ (W_up · h) )
+</code></pre>
+<p>where <code>h</code> is the token's hidden state, <code>act</code> is the activation function (SiLU in Qwen), and <code>⊙</code> is element-by-element multiplication. The vector in brackets has <code>intermediate_size</code> entries. <strong>Each entry is one neuron</strong>, and its value is the neuron's activation <code>a</code>.</p>
+<p>Qwen2.5-0.5B-Instruct has 24 layers, a hidden size of 896 and 4,864 neurons per layer: 116,736 neurons. Attention heads are not shown.</p>
+<h2 id="recording"><a href="#recording">Recording</a></h2>
+<p>The app puts a forward pre-hook on every layer's <code>down_proj</code>. The hook sees the activations of every neuron for every position. While an answer is generated, it keeps the activations of the newest token.</p>
+<h3 id="contribution"><a href="#contribution">Contribution</a></h3>
+<p>A neuron's effect on the model's hidden state is its activation times its column of <code>W_down</code>. Its <strong>contribution</strong> on a token is</p>
+<pre><code>c = |a| × ‖W_down[:, i]‖₂
+</code></pre>
+<p>This weighs a large activation on a neuron with tiny output weights as little as it really matters.</p>
+<h3 id="firing"><a href="#firing">Firing</a></h3>
+<p>On every answer token, in every layer, the <strong>19 neurons with the largest contribution fire</strong> (one in 256 of the layer, at least 4). The share is fixed, so counts can be compared between layers and between models.</p>
+<p>For each neuron the app keeps:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Count</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>times fired</td>
+<td>Answer tokens it fired on, in the session and per question</td>
+</tr>
+<tr>
+<td>questions fired in</td>
+<td>Questions in which it fired at least once: the <strong>Fired</strong> column and the map's colour</td>
+</tr>
+<tr>
+<td>contribution sum</td>
+<td>Its contribution summed over all answer tokens, fired or not</td>
+</tr>
+<tr>
+<td>fired tokens</td>
+<td>Which answer tokens it fired on, for <em>Fires while writing</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strength"><a href="#strength">Strength</a></h3>
+<p><strong>Strength</strong> is the contribution sum divided by the number of answer tokens: the neuron's average effect per token.</p>
+<h2 id="the-activation-map"><a href="#the-activation-map">The activation map</a></h2>
+<p>Each column is one layer. Its neurons are drawn as a grid of small cells filled from the bottom row up, in this order:</p>
+<ul>
+<li><strong>How often:</strong> by the number of questions the neuron fired in, most first; ties by the number of answer tokens it fired on.</li>
+<li><strong>This topic:</strong> topic neurons first (see <a href="#topic-neurons">Topic neurons</a>), then the other neurons that fired, each group by the number of questions.</li>
+<li><strong>Extract:</strong> what is kept first; <strong>Ablate:</strong> what is switched off first, topic neurons before the others.</li>
+</ul>
+<p>The colour of a neuron is one of five steps of the number of questions it fired in. With q questions the steps are 1, 2 to q/3, then to 2q/3, then to q − 1, and q (rounded); with 5 questions or fewer every count has its own step. Steps are used instead of a smooth scale so that two neurons in different steps never look alike. Nothing is blurred or added together: each cell is exactly one neuron.</p>
+<h2 id="answers"><a href="#answers">Answers</a></h2>
+<p>Each question is answered on its own, with no earlier messages, after the system prompt <em>"You are a helpful assistant. Answer clearly and concisely."</em> Decoding is greedy (no sampling) with a repetition penalty of 1.1, up to 150 new tokens. The same question on the same model therefore always gets the same answer.</p>
+<p>Models under 2.5 billion parameters run in 32-bit floats on the CPU. Larger ones run in 16 bits, on the Apple GPU on a Mac or with CUDA where available.</p>
+<h2 id="topic-neurons"><a href="#topic-neurons">Topic neurons</a></h2>
+<p>Ablate needs to tell the neurons of the session's topic from the neurons of language in general. For that, the app runs <strong>12 ordinary question-and-answer pairs</strong> (the sky, bicycle tyres, the seasons and other everyday subjects) through the model, with the answers given, and applies the same firing rule at every answer position. Per neuron:</p>
+<pre><code>session rate  = times fired in the session / session answer tokens
+ordinary rate = times fired on ordinary text / ordinary answer tokens
+ratio         = session rate / (ordinary rate + 1 / ordinary answer tokens)
+</code></pre>
+<p>A neuron is a <strong>topic neuron</strong> when it fired at least 2 times in the session and its ratio is at least 3. The <code>1 / ordinary answer tokens</code> term keeps a neuron that never fired on ordinary text from getting an infinite ratio.</p>
+<h2 id="the-cut-plan"><a href="#the-cut-plan">The cut plan</a></h2>
+<p>Both modes cut <strong>the same number of neurons from every layer</strong>, rounded so each layer keeps a multiple of 32. Equal layers keep the model a standard architecture with one <code>intermediate_size</code>; multiples of 32 let GGUF store every weight in its 32-value blocks.</p>
+<h3 id="extract"><a href="#extract">Extract</a></h3>
+<ol>
+<li>In each layer, order the neurons: the ones that fired first (most often first), then the rest by their average activity in the session.</li>
+<li><code>core</code> = the most neurons any layer fired.</li>
+<li>Keep <code>k = core + expansion × (all − core)</code> neurons per layer, rounded up to a multiple of 32, from the top of each layer's order.</li>
+</ol>
+<h3 id="ablate"><a href="#ablate">Ablate</a></h3>
+<ol>
+<li>In each layer, order the neurons by how topic-specific they are: topic neurons first, then by ratio.</li>
+<li>Each layer needs to lose its topic neurons, plus <code>expansion × (30 % of the layer − its topic neurons)</code>.</li>
+<li>Every layer loses as many as the layer that needs the most, rounded so the rest is a multiple of 32. Layers that need fewer lose, in addition, the neurons they use least on ordinary text.</li>
+</ol>
+<p>No layer ever loses more than 30 % in Ablate.</p>
+<h2 id="preview-and-export-are-the-same-model"><a href="#preview-and-export-are-the-same-model">Preview and export are the same model</a></h2>
+<p>Before you export, the app previews the plan by multiplying the removed neurons' activations by 0 inside the hook. Because the MLP output is <code>W_down · a</code>, zeroing an activation is exactly the same as deleting that neuron's row of <code>W_gate</code> and <code>W_up</code> and its column of <code>W_down</code>. So the ratings and <strong>Compare</strong> show what the exported model will say.</p>
+<p>The export does the deletion for real:</p>
+<ol>
+<li>For every layer, keep the chosen rows of <code>gate_proj</code> and <code>up_proj</code> (and their biases, if any) and the matching columns of <code>down_proj</code>.</li>
+<li>Multiply each kept <code>down_proj</code> column by its neuron-editor scale, so edits are built in.</li>
+<li>Set <code>intermediate_size</code> in <code>config.json</code> to the kept count.</li>
+<li>Save in bfloat16, with tied input and output embeddings stored once, plus the tokenizer.</li>
+</ol>
+<p>Each removed neuron removes <code>3 × hidden size</code> weights: 2,688 for Qwen2.5-0.5B. The app's self-test checks that the exported model gives the same answer as the preview.</p>
+<h2 id="gguf"><a href="#gguf">GGUF</a></h2>
+<p>For GGUF, the app writes the 16-bit model to a temporary folder and converts it with llama.cpp's <code>convert_hf_to_gguf</code>, which ships inside the app with two small fixes. <code>q8_0</code> stores weights in blocks of 32 with 8 bits each plus a scale (1.0625 bytes per weight); <code>q4_0</code> uses 4 bits each plus a scale (0.5625 bytes per weight).</p>
+<p>The <strong>File</strong> readout is the new model's parameters × the format's bytes per weight (2 for 16-bit), plus the tokenizer: for a Hugging Face folder the size of its tokenizer files, for GGUF the vocabulary as the converter stores it (each token's text and type, plus the merge rules of a byte-level BPE vocabulary or the scores of a SentencePiece one). Measured against real exports of Qwen2.5-0.5B and tinyllama-15M in both formats, it is within 1 %.</p>
+<h2 id="the-ratings"><a href="#the-ratings">The ratings</a></h2>
+<p><strong>This topic</strong> and <strong>Everything else</strong> are perplexities, <code>exp(average negative log-likelihood)</code> of a set of answers given their questions:</p>
+<ul>
+<li><em>this topic</em>: the session's last 6 question-and-answer pairs;</li>
+<li><em>everything else</em>: the 12 ordinary pairs.</li>
+</ul>
+<p>Each is computed for the original and for the plan, and the app shows the ratio as a word (see <a href="isolate.html#the-readouts">Isolate</a>). Lower perplexity means the model finds the answers more likely.</p>
+<h2 id="the-speed-estimate"><a href="#the-speed-estimate">The speed estimate</a></h2>
+<p>The <strong>Speed</strong> readout is the original's parameter count divided by the new one's. Real speed also depends on attention, the per-token overhead and your hardware, which a cut does not shrink, so treat it as an upper bound. Measured gains have been 89–100 % of it: Qwen2.5-0.5B cut to 383M parameters ran 1.15× faster against an estimate of 1.29×, cut to 335M 1.35× against 1.47×; the smaller Python model of Qwen3-4B ran 1.14× faster on 4 CPU threads against 1.13×. See <a href="outcomes.html">Reproduce the outcomes</a>.</p>
+<h2 id="neuron-words"><a href="#neuron-words">Neuron words</a></h2>
+<p><em>Raises / lowers the odds of</em> multiplies the neuron's <code>W_down</code> column by the final norm's gain (for Gemma models, 1 + its weights) and by the output embedding matrix, and lists the 8 highest and lowest scoring tokens. It ignores every layer between the neuron and the output, so treat it as a hint.</p>
+<h2 id="limits"><a href="#limits">Limits</a></h2>
+<ul>
+<li>Only MLP neurons are recorded and cut; attention is left as it is.</li>
+<li>Ablate removes what a topic leans on most. It is not proof that every trace of the topic is gone.</li>
+<li>Extract keeps a topic and loses most other knowledge. That is the point, but test your model on the questions you care about.</li>
+<li>Ratings use small sets of answers. Use <strong>Compare</strong> before you trust a model.</li>
+<li>Bigger models give cleaner results, and take longer.</li>
+</ul>
+</article>
+<div class="pager"><a class="prev" href="export.html"><span class="l">Previous</span>Export and run your model</a><a class="next" href="outcomes.html"><span class="l">Next</span>Reproduce the outcomes</a></div>
+</main>
+<footer>
+<a href="index.html"><img src="logo-64.png" alt="Gorilla Punch docs home"></a>
+<ul><li><a href="https://gorilla-punch.pages.dev/">Website</a></li><li><a href="https://gorilla-punch.pages.dev/#experiments">Experiments</a></li><li><a href="https://gorilla-punch.pages.dev/#download">Download</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0 docs.</p>
+</footer>
+</body>
+</html>

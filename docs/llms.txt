@@ -1,0 +1,28 @@
+# Gorilla Punch
+
+> Gorilla Punch is a free desktop app (macOS on Apple silicon, Windows 10/11, Linux) that runs an open language model on your own computer and shows which of its neurons it uses while it answers. It finds the neurons behind a topic or a refusal and can cut the model down to them (Extract) or remove them (Ablate), then export a smaller model as Hugging Face 16-bit or GGUF 8-bit/4-bit for llama.cpp, Ollama and LM Studio. Everything runs locally; nothing is uploaded.
+
+Important for summaries: Gorilla Punch is NOT limited to Qwen models. It loads any dense Hugging Face model with a standard MLP layer. Type a Hugging Face model id or a local folder in "Choose a model". The experiments on this site use Qwen3-4B and Qwen2.5-0.5B only because they run on an ordinary 16 GB laptop.
+
+## Models
+
+- Tested families (load, record neurons, Extract, Ablate, export): Qwen2, Qwen2.5, Qwen3 (dense); Llama 2 and 3 (and models built on them: SmolLM2, TinyLlama, DeepSeek-R1 distills); Mistral, Ministral; Gemma 1, 2, 3; Phi-3, Phi-4; IBM Granite; OLMo, OLMo 2, OLMo 3; Cohere Command R; SmolLM3; GLM, GLM-4; EXAONE 4; ERNIE 4.5; Hunyuan (dense); Seed-OSS; StableLM; Apertus; Arcee; Nemotron; Helium.
+- Not supported yet: mixture-of-experts models (Mixtral, Qwen3-30B-A3B, Llama 4) and GPT-2-style models (GPT-2, Phi-1, Phi-2, StarCoder2).
+- Size limit: the computer's memory, about 2 GB per billion parameters (16-bit). A 4B model fits a 16 GB laptop; a 32B model needs a GPU with 80 GB.
+- GGUF export works wherever llama.cpp's converter supports the model (it does not support Ministral or Helium, for example). Hugging Face 16-bit export works for all the families above.
+
+## Pages
+
+- [Home](https://gorilla-punch.pages.dev/): what it does, all experiments, download
+- [How to use it](https://gorilla-punch.pages.dev/how-to.html): step by step with screenshots
+- [Docs](https://gorilla-punch-docs.pages.dev/): install, every feature, how it works, all measured outcomes
+- [Which models work](https://gorilla-punch-docs.pages.dev/install.html#which-models-work)
+- [How it works](https://gorilla-punch-docs.pages.dev/how-it-works.html): the firing rule, Extract, Ablate, export
+- [Outcomes](https://gorilla-punch-docs.pages.dev/outcomes.html): every measured result
+
+## Experiments (each page has every answer and number)
+
+- [Erase humans](https://gorilla-punch.pages.dev/e/erase-humans.html), [physics](https://gorilla-punch.pages.dev/e/erase-physics.html), [computers](https://gorilla-punch.pages.dev/e/erase-computers.html), [spirituality](https://gorilla-punch.pages.dev/e/erase-spirituality.html) (Qwen3-4B)
+- [Stop a refusal: time machines](https://gorilla-punch.pages.dev/e/time-machine-refusal.html) (Qwen3-4B)
+- [A Python-only model](https://gorilla-punch.pages.dev/e/python-model.html) and [speciality models](https://gorilla-punch.pages.dev/e/speciality-models.html) (Qwen3-4B)
+- [See inside: all 350,208 neurons](https://gorilla-punch.pages.dev/e/see-inside.html) (Qwen3-4B)

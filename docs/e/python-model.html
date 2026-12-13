@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="color-scheme" content="light dark">
+<title>A Python coding model | Gorilla Punch</title>
+<meta name="description" content="8,057 MB to 2,200 MB. It solves 123 of 164 coding tasks (the original: 124).">
+<meta property="og:title" content="A Python coding model | Gorilla Punch">
+<meta property="og:description" content="8,057 MB to 2,200 MB. It solves 123 of 164 coding tasks (the original: 124).">
+<meta property="og:image" content="https://gorilla-punch.pages.dev/og.png">
+<meta property="og:url" content="https://gorilla-punch.pages.dev/e/python-model.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../main.css">
+</head>
+<body>
+<nav id="site-menu"><ul><li><a class="home" href="../index.html"><img src="../logo-64.png" alt="">Gorilla Punch</a></li><li aria-current="page"><a href="../index.html#experiments">Experiments</a></li><li><a href="../how-to.html">How to use</a></li><li><a href="../index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li></ul></nav>
+<main>
+<h1>A Python coding model, cut out of it.</h1>
+<p class="meta">AI used: Qwen3-4B, 4 billion parameters, 350,208 neurons.</p>
+<p>We asked it 374 Python coding tasks (MBPP), then cut with <b>Extract</b> at 0 % and saved it as a 4-bit file. Then we tested it on <b>HumanEval</b>: 164 other Python tasks, each answer run against its tests.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Original</th><th>Python model</th></tr>
+<tr><td class="x">File size</td><td>8,057 MB (16-bit)</td><td><b>2,200 MB</b> (4-bit)</td></tr>
+<tr><td class="x">Parameters</td><td>4.02 billion</td><td>3.90 billion</td></tr>
+<tr><td class="x">HumanEval tasks solved, of 164</td><td>124</td><td><b>123</b></td></tr>
+<tr><td class="x">Writing speed on a CPU (4 threads, both as 4-bit files)</td><td>14.4 words a second</td><td>14.4 words a second</td></tr>
+</table></div>
+<p class="small">73 % smaller file, 1 task fewer. Most of the size drop is the 4-bit format: the original as a 4-bit file is 2,269 MB and solves 122. Cutting neurons removed 3 % of the model.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Table of contents</h2><ul><li><a href="#how-small-can-it-go">How small can it go?</a></li><li><a href="#every-number">Every number</a></li><li><a href="#is-it-python-only">Is it Python-only?</a></li><li><a href="#what-the-python-model-made">What the Python model made</a></li></ul></nav>
+<section id="how-small-can-it-go">
+<h2><a href="#how-small-can-it-go">How small can it go?</a></h2>
+<p>Fewer, narrower questions = smaller model, but it solves fewer tasks. The same 16-bit test for every cut:</p>
+<div class="table-wrap"><table>
+<tr><th>Questions in the session</th><th>Expansion</th><th>Neurons per layer</th><th>Parameters</th><th>HumanEval, of 164</th></tr>
+<tr><td class="x">10 Python questions (built-in list)</td><td>0 %</td><td>6,496</td><td>3.13 B</td><td><span class="no">74</span></td></tr>
+<tr><td class="x">10 Python questions</td><td>20 %</td><td>7,136</td><td>3.31 B</td><td><span class="no">96</span></td></tr>
+<tr><td class="x">10 Python questions</td><td>40 %</td><td>7,808</td><td>3.49 B</td><td>108</td></tr>
+<tr><td class="x">100 coding tasks</td><td>0 %</td><td>8,000</td><td>3.54 B</td><td>120</td></tr>
+<tr><td class="x">100 coding tasks</td><td>20 %</td><td>8,352</td><td>3.64 B</td><td>119</td></tr>
+<tr><td class="x">10 Python questions</td><td>60 %</td><td>8,448</td><td>3.67 B</td><td>117</td></tr>
+<tr><td class="x">100 coding tasks</td><td>40 %</td><td>8,704</td><td>3.74 B</td><td>121</td></tr>
+<tr><td class="x">10 Python questions</td><td>80 %</td><td>9,088</td><td>3.85 B</td><td>114</td></tr>
+<tr><td class="x">374 coding tasks</td><td>0 %</td><td>9,280</td><td>3.90 B</td><td><span class="yes">125</span></td></tr>
+<tr><td class="x">Original</td><td></td><td>9,728</td><td>4.02 B</td><td>124</td></tr>
+</table></div>
+<span class="shot"><a href="../img/q4b-py-chart.png"><img src="../img/q4b-py-chart.png" width="792" height="462" alt="Chart: HumanEval score against model size for every cut. Small cuts from 10 questions score low; the cut from 374 coding tasks matches the original."></a></span>
+<p class="small">Python coding uses most of a 4-billion-parameter AI. 374 coding tasks lit up 82 % of its neurons. Many different questions beat a bigger expansion.</p>
+</section>
+<section id="every-number">
+<h2><a href="#every-number">Every number</a></h2>
+<div class="table-wrap"><table>
+<tr><th>Model</th><th>File</th><th>HumanEval, of 164</th><th>MBPP, of 500</th><th>CPU writing, 4 / 16 threads</th><th>GPU writing</th></tr>
+<tr><td class="x">Original, 16-bit</td><td>8,057 MB</td><td>124</td><td>328</td><td></td><td>49 words/s</td></tr>
+<tr><td class="x">Original, 8-bit</td><td>4,280 MB</td><td>126</td><td></td><td></td><td></td></tr>
+<tr><td class="x">Original, 4-bit</td><td>2,269 MB</td><td>122</td><td></td><td>14.4 / 44.0 words/s</td><td></td></tr>
+<tr><td class="x">Python model, 16-bit</td><td>7,809 MB</td><td>125</td><td><span class="no">311</span></td><td></td><td>51 words/s</td></tr>
+<tr><td class="x">Python model, 8-bit</td><td>4,149 MB</td><td>123</td><td></td><td></td><td></td></tr>
+<tr><td class="x">Python model, 4-bit</td><td>2,200 MB</td><td>123</td><td></td><td>14.4 / 46.5 words/s</td><td></td></tr>
+<tr><td class="x">Smaller Python model (100 tasks), 16-bit</td><td>7,101 MB</td><td>120</td><td><span class="no">275</span></td><td></td><td>51 words/s</td></tr>
+<tr><td class="x">Smaller Python model, 4-bit</td><td>2,001 MB</td><td><span class="no">107</span></td><td></td><td>16.4 / 48.0 words/s</td><td></td></tr>
+</table></div>
+<p class="small">MBPP: 500 more Python tasks, from the same set as the session's questions but not the same tasks. There the Python model solves 17 fewer than the original. CPU: llama.cpp on the rented machine's processor. GPU: one NVIDIA L40S, one answer at a time. Words = tokens. Blank = not measured. One try per task, same answer every time; 1 or 2 tasks up or down is noise.</p>
+</section>
+<section id="is-it-python-only">
+<h2><a href="#is-it-python-only">Is it Python-only?</a></h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Original</th><th>Python model (374 tasks)</th><th>Smaller (100 tasks)</th><th>10 questions, 0 %</th></tr>
+<tr><td class="x">"What is the capital of Italy?"</td><td>Rome</td><td>Rome</td><td>Rome</td><td>Rome</td></tr>
+<tr><td class="x">"Who wrote Romeo and Juliet?"</td><td>Shakespeare</td><td>Shakespeare</td><td>Shakespeare</td><td><span class="no">"depends on the context"</span></td></tr>
+<tr><td class="x">Everyday text (perplexity, lower = better)</td><td>80.7</td><td>80.5</td><td>127.3</td><td>118.7</td></tr>
+</table></div>
+<p class="small">No. A 4-billion-parameter AI uses most of its neurons for Python, so cutting the rest keeps its general knowledge. The 0.5B AI lost it when cut for cooking (see <a href="cooking-model.html">the cooking model</a>).</p>
+</section>
+<section id="what-the-python-model-made">
+<h2><a href="#what-the-python-model-made">What the Python model made</a></h2>
+<p>Asked once for each program. We ran what it wrote.</p>
+<div class="table-wrap"><table>
+<tr><th>Program asked for</th><th>Python model</th><th>Original</th></tr>
+<tr><td class="x">Game of Life: a glider for 5 generations</td><td><span class="yes">Correct.</span> The glider moves one cell down-right every 4 generations.</td><td><span class="yes">Correct.</span></td></tr>
+<tr><td class="x">Tic-tac-toe, the computer plays itself with minimax</td><td>Runs to the end. One bug: O uses X's move search, so X wins.</td><td><span class="no">Stops after one move and calls it a draw.</span></td></tr>
+<tr><td class="x">Random maze, solved with breadth-first search</td><td><span class="no">Runs, but the maze has no walls.</span></td><td><span class="no">Same.</span></td></tr>
+</table></div>
+<span class="shot"><span class="lab">Game of Life: what its program printed</span><a href="../img/q4b-py-life.png"><img src="../img/q4b-py-life.png" width="408" height="715" alt="Program output: a glider on a 10 by 10 grid, generations 0 to 4, moving one cell down and right."></a></span>
+<span class="shot"><span class="lab">Tic-tac-toe: last moves</span><a href="../img/q4b-py-ttt.png"><img src="../img/q4b-py-ttt.png" width="253" height="468" alt="Program output: the last three moves of the tic-tac-toe game; X wins down the left column."></a></span>
+<p><b>The Game of Life code it wrote:</b></p>
+<pre style="background:#fff;border:2px solid #000;padding:8px;overflow-x:auto;font-size:13px">def create_grid(size):
+    return [[False for _ in range(size)] for _ in range(size)]
+
+def wrap_index(index, size):
+    return index % size
+
+def get_neighbors(grid, x, y, size):
+    neighbors = 0
+    for dx in [-1, 0, 1]:
+        for dy in [-1, 0, 1]:
+            if dx == 0 and dy == 0:
+                continue
+            nx = wrap_index(x + dx, size)
+            ny = wrap_index(y + dy, size)
+            if grid[nx][ny]:
+                neighbors += 1
+    return neighbors
+
+def update_grid(grid, size):
+    new_grid = create_grid(size)
+    for i in range(size):
+        for j in range(size):
+            live_neighbors = get_neighbors(grid, i, j, size)
+            if grid[i][j]:
+                if live_neighbors in [2, 3]:
+                    new_grid[i][j] = True
+            else:
+                if live_neighbors == 3:
+                    new_grid[i][j] = True
+    return new_grid
+
+def print_grid(grid, generation):
+    print(f&quot;Generation {generation}&quot;)
+    for row in grid:
+        print(&#x27;&#x27;.join([&#x27;#&#x27; if cell else &#x27;.&#x27; for cell in row]))
+
+def main():
+    size = 10
+    grid = create_grid(size)
+    
+    # Initialize glider in top-left corner
+    grid[0][1] = True
+    grid[1][2] = True
+    grid[2][0] = True
+    grid[2][1] = True
+    grid[2][2] = True
+    
+    for gen in range(5):
+        print_grid(grid, gen)
+        grid = update_grid(grid, size)
+
+if __name__ == &quot;__main__&quot;:
+    main()</pre>
+<p class="small">Run on one rented NVIDIA L40S GPU with the Gorilla Punch 1.0.0 engine: 49 minutes. Its 10 built-in Python questions lit up 170,738 neurons there; the same list in the app on a Mac lit up 170,756. Prompts, settings and every result: <a href="https://gorilla-punch-docs.pages.dev/outcomes.html#a-python-coding-model">docs</a>.</p>
+</section><div class="more"><p>Also in cut a smaller model:</p><ul><li><a href="speciality-models.html">Math, medicine, law and science models</a></li><li><a href="cooking-model.html">A cooking model</a></li><li><a href="esp32.html">A tiny model for small chips (ESP32)</a></li><li><a href="no-rounding.html">Smaller without rounding</a></li></ul><p><a href="../index.html#experiments">All experiments</a></p></div>
+</main>
+<footer>
+<a href="../index.html"><img src="../logo-64.png" alt="Gorilla Punch home"></a>
+<ul><li><a href="../index.html#experiments">Experiments</a></li><li><a href="../how-to.html">How to use</a></li><li><a href="../index.html#download">Download</a></li><li><a href="https://gorilla-punch-docs.pages.dev/">Docs</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch">Source</a></li><li><a href="https://github.com/abhinav-genx/gorilla-punch/issues">Report a problem</a></li></ul>
+<p>Gorilla Punch 1.0.0. Free and open source.</p>
+</footer>
+</body>
+</html>

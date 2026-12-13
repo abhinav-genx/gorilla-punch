@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec.bak
+GorillaPunch-*.zip
+GorillaPunch-*.tar.gz
+*.log
+.DS_Store
